@@ -1,6 +1,7 @@
 package document
 
 import (
+	"bytes"
 	"fmt"
 	"io"
 	"os"
@@ -12,8 +13,10 @@ import (
 	"github.com/benoitkugler/webrender/logger"
 	"github.com/benoitkugler/webrender/text"
 	"github.com/benoitkugler/webrender/utils"
+	tu "github.com/benoitkugler/webrender/utils/testutils"
 	"github.com/benoitkugler/webrender/utils/testutils/fonts"
 	"github.com/benoitkugler/webrender/utils/testutils/tracer"
+	"github.com/go-text/typesetting/font"
 	"github.com/go-text/typesetting/fontscan"
 )
 
@@ -171,6 +174,37 @@ func TestLeaderCrash(t *testing.T) {
 	doc.UAStyleSheet = fonts.UAStylesheet(".")
 	finalDoc := Render(doc, nil, true, fc)
 	finalDoc.Write(tracer.NewDrawerNoOp(), 4./30, nil)
+}
+
+func TestGlyphWidths(t *testing.T) {
+	// glyph widths are advance widths (not ink widths), in thousandths of em,
+	// whatever the units per em of the font (1024 for weasyprint, 1000 for Ahem)
+	doc, err := tree.NewHTML(utils.InputString(`
+	<style>@font-face { src: url(AHEM____.TTF); font-family: ahem }</style>
+	<p style="font-family: weasyprint">a b</p>
+	<p style="font-family: ahem">a b</p>
+	`), baseUrl, nil, "")
+	tu.AssertNoErr(t, err)
+	doc.UAStyleSheet = fonts.UAStylesheet(baseUrl)
+	finalDoc := Render(doc, nil, false, fc)
+	var rec recordingDrawer
+	finalDoc.Write(&rec, 1, nil)
+
+	upems := map[uint16]bool{}
+	for _, f := range rec.fonts {
+		face, err := font.ParseTTF(bytes.NewReader(f.content))
+		tu.AssertNoErr(t, err)
+		upems[face.Upem()] = true
+		for gid, extents := range f.chars.Extents {
+			advance := int(face.HorizontalAdvance(font.GID(gid)) * 1000 / float32(face.Upem()))
+			if extents.Width != advance {
+				t.Errorf("glyph %d: expected width %d, got %d", gid, advance, extents.Width)
+			}
+		}
+	}
+	if !upems[1000] || !upems[1024] {
+		t.Fatalf("expected fonts with 1000 and 1024 units per em, got %v", upems)
+	}
 }
 
 func TestDebug(t *testing.T) {
