@@ -184,7 +184,8 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 						outFont.Bbox[3] = int(y2 * 1000 / fontSize)
 					}
 					outFont.Extents[outGlyph.Glyph] = backend.GlyphExtents{
-						Width:  int(extents.Width / 1024 * 1000),
+						// advance width, not ink width, as in the Pango drawer
+						Width:  int(face.HorizontalAdvance(glyph) * 1000 / float32(face.Upem())),
 						Y:      int(extents.YBearing / 1024 * 1000),
 						Height: int(extents.Height / 1024 * 1000),
 					}
