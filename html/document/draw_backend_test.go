@@ -13,6 +13,12 @@ var _ backend.Document = &recordingDrawer{}
 
 type recordingDrawer struct {
 	texts [][]backend.TextDrawing
+	fonts []recordedFont
+}
+
+type recordedFont struct {
+	content []byte
+	chars   *backend.FontChars
 }
 
 func (dr *recordingDrawer) AddPage(left, top, right, bottom fl) backend.Page {
@@ -116,8 +122,10 @@ func (dr *recordingDrawer) DrawText(text []backend.TextDrawing) {
 	dr.texts = append(dr.texts, text)
 }
 
-func (dr recordingDrawer) AddFont(backend.Font, []byte) *backend.FontChars {
-	return &backend.FontChars{Cmap: make(map[backend.GID][]rune), Extents: make(map[backend.GID]backend.GlyphExtents)}
+func (dr *recordingDrawer) AddFont(_ backend.Font, content []byte) *backend.FontChars {
+	chars := &backend.FontChars{Cmap: make(map[backend.GID][]rune), Extents: make(map[backend.GID]backend.GlyphExtents)}
+	dr.fonts = append(dr.fonts, recordedFont{content: content, chars: chars})
+	return chars
 }
 
 func (dr *recordingDrawer) NewGroup(x, y, width, height fl) backend.Canvas {
