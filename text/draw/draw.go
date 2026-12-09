@@ -33,7 +33,7 @@ func DrawEmoji(font backend.Font, glyph backend.GID, extents backend.GlyphExtent
 ) {
 	if pFont, ok := font.(*pangoFont); ok {
 		drawEmojiPango(pFont, glyph, extents, fontSize, x, y, xAdvance, dst)
-	} else if gFont, ok := font.(*gotextFont); ok {
+	} else if gFont, ok := font.(gotextFont); ok {
 		drawEmojiGotext(gFont, glyph, extents, fontSize, x, y, xAdvance, dst)
 	}
 }

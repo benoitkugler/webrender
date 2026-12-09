@@ -14,7 +14,7 @@ import (
 	"golang.org/x/image/math/fixed"
 )
 
-var _ backend.Font = (*gotextFont)(nil)
+var _ backend.Font = gotextFont{}
 
 type gotextFont struct {
 	face *font.Face
@@ -22,9 +22,9 @@ type gotextFont struct {
 	size int
 }
 
-func (f *gotextFont) Origin() text.FontOrigin { return text.FontOrigin(f.id) }
+func (f gotextFont) Origin() text.FontOrigin { return text.FontOrigin(f.id) }
 
-func (f *gotextFont) Description() backend.FontDescription {
+func (f gotextFont) Description() backend.FontDescription {
 	extents, _ := f.face.FontHExtents()
 	meta := f.face.Describe()
 
@@ -138,7 +138,7 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 		if lastFont != face.Font { // add a new "run"
 			location := fts.FontLocation(face.Font)
 			content := fts.FontContent(location)
-			backendFont := &gotextFont{face, location, run.Size.Round()}
+			backendFont := gotextFont{face, location, run.Size.Round()}
 			outFont = ctx.Output.AddFont(backendFont, content)
 
 			lastFont = face.Font
@@ -209,7 +209,7 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 	return output
 }
 
-func drawEmojiGotext(font_ *gotextFont, glyph backend.GID, extents backend.GlyphExtents,
+func drawEmojiGotext(font_ gotextFont, glyph backend.GID, extents backend.GlyphExtents,
 	fontSize, x, y, xAdvance utils.Fl, dst backend.Canvas,
 ) {
 	face := font_.face
