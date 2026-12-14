@@ -11,6 +11,7 @@ import (
 	"github.com/benoitkugler/webrender/logger"
 	mt "github.com/benoitkugler/webrender/matrix"
 	"github.com/benoitkugler/webrender/text"
+	draw "github.com/benoitkugler/webrender/text/draw"
 	"github.com/benoitkugler/webrender/text/hyphen"
 
 	"github.com/benoitkugler/webrender/backend"
@@ -229,27 +230,31 @@ func newPage(pageBox *bo.PageBox) Page {
 	return d
 }
 
-// Paint the page on `dst`.
+// paint the page on `dst`.
 // leftX is the X coordinate of the left of the page, in user units.
 // topY is the Y coordinate of the top of the page, in user units.
 // scale is the Zoom scale in user units per CSS pixel.
 // clip : whether to clip/cut content outside the page. If false, content can overflow.
 // (leftX=0, topY=0, scale=1, clip=false)
-func (d Page) Paint(dst backend.Page, fc text.FontConfiguration, leftX, topY, scale fl, clip bool) {
+//
+// cache is the cache of used fonts, shared through the [Document] lifetime.
+func (p Page) paint(dst backend.Page, fc text.FontConfiguration, cache *draw.FontCache, leftX, topY, scale fl, clip bool) {
 	dst.OnNewStack(func() {
 		// Make (0, 0) the top-left corner and make user units CSS pixels
 		dst.State().Transform(mt.New(scale, 0, 0, scale, leftX, topY))
 		if clip {
-			dst.Rectangle(0, 0, d.Width, d.Height)
+			dst.Rectangle(0, 0, p.Width, p.Height)
 			dst.State().Clip(false)
 		}
+
 		ctx := drawContext{
 			dst:               dst,
 			fonts:             fc,
+			fontCache:         cache,
 			hyphenCache:       make(map[text.HyphenDictKey]hyphen.Hyphener),
 			strutLayoutsCache: make(map[text.StrutLayoutKey][2]pr.Float),
 		}
-		ctx.drawPage(d.pageBox)
+		ctx.drawPage(p.pageBox)
 	})
 }
 
@@ -265,6 +270,9 @@ type Document struct {
 	urlFetcher utils.UrlFetcher
 
 	fontconfig text.FontConfiguration
+
+	// Cache of used fonts, shared through the [Document] lifetime.
+	fontCache *draw.FontCache
 
 	// A `DocumentMetadata` object.
 	// Contains information that does not belong to a specific page
@@ -283,7 +291,7 @@ func Render(html *tree.HTML, stylesheets []tree.CSS, presentationalHints bool, f
 	for i, pageBox := range pageBoxes {
 		pages[i] = newPage(pageBox)
 	}
-	return Document{Pages: pages, Metadata: html.GetMetadata(), urlFetcher: html.UrlFetcher, fontconfig: fontConfig}
+	return Document{Pages: pages, Metadata: html.GetMetadata(), urlFetcher: html.UrlFetcher, fontconfig: fontConfig, fontCache: draw.NewCache()}
 }
 
 // Take a subset of the pages.
@@ -497,7 +505,7 @@ func (d *Document) Write(target backend.Document, zoom pr.Fl, attachments []back
 
 		outputPage := target.AddPage(left/scale, top/scale, (right-left)/scale, (bottom-top)/scale)
 		outputPage.State().Transform(mt.New(1, 0, 0, -1, 0, page.Height*scale))
-		page.Paint(outputPage, d.fontconfig, 0, 0, scale, false)
+		page.paint(outputPage, d.fontconfig, d.fontCache, 0, 0, scale, false)
 
 		// Draw from the top-left corner
 		matrix := mt.New(scale, 0, 0, -scale, 0, page.Height*scale)

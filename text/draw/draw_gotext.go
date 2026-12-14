@@ -19,7 +19,6 @@ var _ backend.Font = (*gotextFont)(nil)
 type gotextFont struct {
 	face *font.Face
 	id   font.FontID
-	size int
 }
 
 func (f *gotextFont) Origin() text.FontOrigin { return text.FontOrigin(f.id) }
@@ -30,13 +29,13 @@ func (f *gotextFont) Description() backend.FontDescription {
 
 	out := backend.FontDescription{
 		Family: meta.Family,
-		Size:   f.size,
 		Style:  fontStyle(meta.Aspect.Style),
 		Weight: int(meta.Aspect.Weight),
 	}
-	if f.size != 0 {
-		out.Ascent = extents.Ascender * 1000 / utils.Fl(f.size)
-		out.Descent = extents.Descender * 1000 / utils.Fl(f.size)
+	if f.face.Upem() != 0 {
+		unitsPerEm := utils.Fl(f.face.Upem())
+		out.Ascent = extents.Ascender * 1000 / unitsPerEm
+		out.Descent = extents.Descender * 1000 / unitsPerEm
 	}
 
 	out.IsOpentype = true
@@ -62,6 +61,7 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 	textOverflow string, blockEllipsis pr.TaggedString, scaleX, x, y, angle pr.Fl,
 ) backend.TextDrawing {
 	fts := ctx.Fonts.(*text.FontConfigurationGotext)
+	fontCache := ctx.FontCache
 	style := layout.Style
 	textRunes := layout.Text()
 
@@ -138,7 +138,7 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 		if lastFont != face.Font { // add a new "run"
 			location := fts.FontLocation(face.Font)
 			content := fts.FontContent(location)
-			backendFont := &gotextFont{face, location, run.Size.Round()}
+			backendFont := fontCache.intern(face, location)
 			outFont = ctx.Output.AddFont(backendFont, content)
 
 			lastFont = face.Font

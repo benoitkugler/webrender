@@ -89,8 +89,6 @@ type FontDescription struct {
 	Ascent  Fl
 	Descent Fl
 
-	Size int // the font size used with this font
-
 	IsOpentype bool
 	// IsOpentype is true for an OpenType file containing a PostScript Type 2 font
 	IsOpentypeOpentype bool

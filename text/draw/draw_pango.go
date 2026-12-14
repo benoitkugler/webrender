@@ -35,7 +35,6 @@ func (f *pangoFont) Description() backend.FontDescription {
 	out := backend.FontDescription{
 		Style:  text.FontStyle(desc.Style),
 		Family: desc.FamilyName,
-		Size:   int(fontSize),
 		Weight: int(desc.Weight),
 	}
 	if fontSize != 0 {

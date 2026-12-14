@@ -11,6 +11,7 @@ import (
 	"github.com/benoitkugler/webrender/logger"
 	"github.com/benoitkugler/webrender/matrix"
 	"github.com/benoitkugler/webrender/text"
+	draw "github.com/benoitkugler/webrender/text/draw"
 	"github.com/benoitkugler/webrender/text/hyphen"
 
 	"github.com/benoitkugler/webrender/html/layout"
@@ -109,8 +110,9 @@ type svgArgs struct {
 var _ text.TextLayoutContext = drawContext{}
 
 type drawContext struct {
-	dst   backend.Canvas
-	fonts text.FontConfiguration
+	dst       backend.Canvas
+	fonts     text.FontConfiguration
+	fontCache *draw.FontCache
 
 	hyphenCache       map[text.HyphenDictKey]hyphen.Hyphener
 	strutLayoutsCache map[text.StrutLayoutKey][2]pr.Float

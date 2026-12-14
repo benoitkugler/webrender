@@ -62,7 +62,7 @@ func (ctx drawContext) drawFirstLine(textbox *bo.TextBox, textOverflow string, b
 		return
 	}
 
-	textContext := draw.Context{Output: ctx.dst, Fonts: ctx.fonts}
+	textContext := draw.Context{Output: ctx.dst, Fonts: ctx.fonts, FontCache: ctx.fontCache}
 	text := textContext.CreateFirstLine(textbox.TextLayout, textOverflow, blockEllipsis, 1, x, y, 0)
 	ctx.dst.DrawText([]backend.TextDrawing{text})
 }
