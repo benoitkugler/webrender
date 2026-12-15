@@ -584,9 +584,13 @@ func BenchmarkSplitFirstLine(b *testing.B) {
 	})
 }
 
+// Letter spacing adds ls after every glyph cluster (including the last
+// one, like other browsers), word spacing adds ws after every word
+// separator. Verified against the former Pango engine: all differences
+// found were Pango quirks (its ZWSP word-spacing hack and per-run
+// letter-spacing boundaries), while go-text matched this model exactly
+// for every sample.
 func TestLetterAndWordSpacing(t *testing.T) {
-	t.Skip("TODO: investigate")
-
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
 	style := &TextStyle{
 		FontDescription: FontDescription{
@@ -598,14 +602,53 @@ func TestLetterAndWordSpacing(t *testing.T) {
 	}
 
 	for _, text := range textSamples {
+		runes := []rune(text)
+		style.LetterSpacing, style.WordSpacing = 0, 0
+		base := fcGotext.wrap(runes, style, pr.Inf)
+		clusters := countGlyphClusters(base)
+		separators := countWordSeparators(runes)
+
 		for _, ls := range [...]pr.Fl{0, 1, 2, 10} {
 			for _, ws := range [...]pr.Fl{0, 1, 2, 10} {
 				style.LetterSpacing = ls
 				style.WordSpacing = ws
-				_ = fcGotext.wrap([]rune(text), style, pr.Inf)
+				got := fcGotext.wrap(runes, style, pr.Inf)
+				want := base.Width + pr.Float(ls)*pr.Float(clusters) + pr.Float(ws)*pr.Float(separators)
+				if diff := pr.Abs(got.Width - want); diff > 0.01 {
+					t.Errorf("text %q ls=%v ws=%v: expected width %v, got %v (diff %v)",
+						text, ls, ws, want, got.Width, diff)
+				}
+				if got.Length != base.Length || got.ResumeAt != -1 {
+					t.Errorf("text %q ls=%v ws=%v: unexpected length/resume (%v, %v)",
+						text, ls, ws, got.Length, got.ResumeAt)
+				}
 			}
 		}
 	}
+}
+
+// countGlyphClusters returns the number of glyph clusters in the line.
+func countGlyphClusters(line FirstLine) (n int) {
+	gl := line.Layout.(*TextLayoutGotext)
+	for _, run := range gl.Line {
+		for i := 0; i < len(run.Glyphs); {
+			n++
+			i += max(1, int(run.Glyphs[i].GlyphsCount()))
+		}
+	}
+	return n
+}
+
+// countWordSeparators returns the number of word-separator runes in text,
+// using the same separator set as shaping.AddWordSpacing.
+func countWordSeparators(text []rune) (n int) {
+	for _, r := range text {
+		switch r {
+		case '\u0020', '\u00A0', '\u1361', '\U00010100', '\U00010101', '\U0001039F', '\U0001091F':
+			n++
+		}
+	}
+	return n
 }
 
 func TestWordBoundaries(t *testing.T) {
