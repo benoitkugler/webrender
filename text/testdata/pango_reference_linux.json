@@ -1,0 +1,3802 @@
+{
+ "WordBoundaries": [
+ {
+ "Text": "نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "আমি কাঁচ খেতে পারি, তাতে আমার কোনো ক্ষতি হয় না।",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Ek kan glas eet, maar dit doen my nie skade nie.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Gvxam mincetu apocikvyeh: ñizol ce mamvj ka raq kuse bafkeh mew.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "I koh Glos esa, und es duard ma ned wei.",
+ "Result": [
+ 0,
+ 1
+ ]
+ },
+ {
+ "Text": "Под южно дърво, цъфтящо в синьо, бягаше малко пухкаво зайче.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Mi save kakae glas, hemi no save katem mi.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "ཤེལ་སྒོ་ཟ་ནས་ང་ན་གི་མ་རེད།",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Fin džip, gluh jež i čvrst konjić dođoše bez moljca.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Jove xef, porti whisky amb quinze glaçons d'hidrogen, coi!",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Siña yo' chumocho krestat, ti ha na'lalamen yo'.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Příliš žluťoučký kůň úpěl ďábelské ódy.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Dw i'n gallu bwyta gwydr, 'dyw e ddim yn gwneud dolur i mi.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon.",
+ "Result": [
+ 0,
+ 14
+ ]
+ },
+ {
+ "Text": "Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "މާއްދާ 1 – ހުރިހާ އިންސާނުން ވެސް އުފަންވަނީ، ދަރަޖަ އާއި ޙައްޤު ތަކުގައި މިނިވަންކަމާއި ހަމަހަމަކަން ލިބިގެންވާ ބައެއްގެ ގޮތުގައެވެ.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Θέλει αρετή και τόλμη η ελευθερία. (Ανδρέας Κάλβος)",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "The quick brown fox jumps over the lazy dog.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Ich canne glas eten and hit hirtiþ me nouȝt.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Eĥoŝanĝo ĉiuĵaŭde.",
+ "Result": [
+ 0,
+ 8
+ ]
+ },
+ {
+ "Text": "Jovencillo emponzoñado de whisky: ¡qué figurota exhibe!",
+ "Result": [
+ 0,
+ 10
+ ]
+ },
+ {
+ "Text": "See väike mölder jõuab rongile hüpata.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Kristala jan dezaket, ez dit minik ematen.",
+ "Result": [
+ 0,
+ 8
+ ]
+ },
+ {
+ "Text": "«الا یا اَیُّها السّاقی! اَدِرْ کَأساً وَ ناوِلْها!» که عشق آسان نمود اوّل، ولی افتاد مشکل‌ها!",
+ "Result": [
+ 1,
+ 4
+ ]
+ },
+ {
+ "Text": "Viekas kettu punaturkki laiskan koiran takaa kurkki.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Voix ambiguë d'un cœur qui, au zéphyr, préfère les jattes de kiwis.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Je puis mangier del voirre. Ne me nuit.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Chuaigh bé mhórshách le dlúthspád fíorfhinn trí hata mo dhea-phorcáin bhig.",
+ "Result": [
+ 0,
+ 7
+ ]
+ },
+ {
+ "Text": "S urrainn dhomh gloinne ithe; cha ghoirtich i mi.",
+ "Result": [
+ 0,
+ 1
+ ]
+ },
+ {
+ "Text": "Eu podo xantar cristais e non cortarme.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "𐌼𐌰𐌲 𐌲𐌻𐌴𐍃 𐌹̈𐍄𐌰𐌽, 𐌽𐌹 𐌼𐌹𐍃 𐍅𐌿 𐌽𐌳𐌰𐌽 𐌱𐍂𐌹𐌲𐌲𐌹𐌸.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Foddym gee glonney agh cha jean eh gortaghey mee.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Hiki iaʻu ke ʻai i ke aniani; ʻaʻole nō lā au e ʻeha.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "דג סקרן שט לו בים זך אך לפתע פגש חבורה נחמדה שצצה כך.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "नहीं नजर किसी की बुरी नहीं किसी का मुँह काला जो करे सो उपर वाला",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Deblji krojač: zgužvah smeđ filc u tanjušni džepić.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Egy hűtlen vejét fülöncsípő, dühös mexikói úr Wesselényinél mázol Quitóban.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Կրնամ ապակի ուտել և ինծի անհանգիստ չըներ։",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "Kæmi ný öxi hér ykist þjófum nú bæði víl og ádrepa",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Ma la volpe, col suo balzo, ha raggiunto il quieto Fido.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Chruu, a kwik di kwik brong fox a jomp huova di liezi daag de, yu no siit?",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "Aku isa mangan beling tanpa lara.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "მინას ვჭამ და არა მტკივა.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "ನಾನು ಗಾಜನ್ನು ತಿನ್ನಬಲ್ಲೆ ಮತ್ತು ಅದರಿಂದ ನನಗೆ ನೋವಾಗುವುದಿಲ್ಲ.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "다람쥐 헌 쳇바퀴에 타고파",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Mý a yl dybry gwéder hag éf ny wra ow ankenya.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Sic surgens, dux, zelotypos quam karus haberis",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Įlinkdama fechtuotojo špaga sublykčiojusi pragręžė apvalų arbūzą.",
+ "Result": [
+ 0,
+ 9
+ ]
+ },
+ {
+ "Text": "Sarkanās jūrascūciņas peld pa jūru.",
+ "Result": [
+ 0,
+ 8
+ ]
+ },
+ {
+ "Text": "E koʻana e kai i te karahi, mea ʻā, ʻaʻe hauhau.",
+ "Result": [
+ 0,
+ 1
+ ]
+ },
+ {
+ "Text": "Можам да јадам стакло, а не ме штета.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "വേദനയില്ലാതെ കുപ്പിചില്ലു് എനിയ്ക്കു് കഴിയ്ക്കാം.",
+ "Result": [
+ 0,
+ 12
+ ]
+ },
+ {
+ "Text": "ᠪᠢ ᠰᠢᠯᠢ ᠢᠳᠡᠶᠦ ᠴᠢᠳᠠᠨᠠ ᠂ ᠨᠠᠳᠤᠷ ᠬᠣᠤᠷᠠᠳᠠᠢ ᠪᠢᠰᠢ",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "मी काच खाऊ शकतो, मला ते दुखत नाही.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Saya boleh makan kaca dan ia tidak mencederakan saya.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "M' pozz magna' o'vetr, e nun m' fa mal.",
+ "Result": [
+ 0,
+ 1
+ ]
+ },
+ {
+ "Text": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Eg kan eta glas utan å skada meg.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Tsésǫʼ yishą́ągo bííníshghah dóó doo shił neezgai da.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Pòdi manjar de veire, me nafrariá pas.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "ମୁଁ କାଚ ଖାଇପାରେ ଏବଂ ତାହା ମୋର କ୍ଷତି କରିନଥାଏ।.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "ਮੈਂ ਗਲਾਸ ਖਾ ਸਕਦਾ ਹਾਂ ਅਤੇ ਇਸ ਨਾਲ ਮੈਨੂੰ ਕੋਈ ਤਕਲੀਫ ਨਹੀਂ.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Pchnąć w tę łódź jeża lub ośm skrzyń fig.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Vejam a bruxa da raposa Salta-Pocinhas e o cão feliz que dorme regalado.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "À noite, vovô Kowalsky vê o ímã cair no pé do pingüim queixoso e vovó põe açúcar no chá de tâmaras do jabuti feliz.",
+ "Result": [
+ 0,
+ 1
+ ]
+ },
+ {
+ "Text": "Fumegând hipnotic sașiul azvârle mreje în bălți.",
+ "Result": [
+ 0,
+ 8
+ ]
+ },
+ {
+ "Text": "В чащах юга жил бы цитрус? Да, но фальшивый экземпляр!",
+ "Result": [
+ 0,
+ 1
+ ]
+ },
+ {
+ "Text": "काचं शक्नोम्यत्तुम् । नोपहिनस्ति माम् ॥",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Puotsu mangiari u vitru, nun mi fa mali.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Starý kôň na hŕbe kníh žuje tíško povädnuté ruže, na stĺpe sa ďateľ učí kvákať novú ódu o živote.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "Šerif bo za vajo spet kuhal domače žgance.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "Unë mund të ha qelq dhe nuk më gjen gjë.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Чешће цeђење мрeжастим џаком побољшава фертилизацију генских хибрида.",
+ "Result": [
+ 0,
+ 5
+ ]
+ },
+ {
+ "Text": "Flygande bäckasiner söka strax hwila på mjuka tuvor.",
+ "Result": [
+ 0,
+ 8
+ ]
+ },
+ {
+ "Text": "I kå Glas frässa, ond des macht mr nix!",
+ "Result": [
+ 0,
+ 1
+ ]
+ },
+ {
+ "Text": "நான் கண்ணாடி சாப்பிடுவேன், அதனால் எனக்கு ஒரு கேடும் வராது.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "నేను గాజు తినగలను అయినా నాకు యేమీ కాదు.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Kaya kong kumain nang bubog at hindi ako masaktan.",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "Pijamalı hasta yağız şoföre çabucak güvendi.",
+ "Result": [
+ 0,
+ 8
+ ]
+ },
+ {
+ "Text": "Metumi awe tumpan, ɜnyɜ me hwee.",
+ "Result": [
+ 0,
+ 6
+ ]
+ },
+ {
+ "Text": "Чуєш їх, доцю, га? Кумедна ж ти, прощайся без ґольфів!",
+ "Result": [
+ 0,
+ 4
+ ]
+ },
+ {
+ "Text": "میں کانچ کھا سکتا ہوں اور مجھے تکلیف نہیں ہوتی ۔",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Mi posso magnare el vetro, no'l me fa mae.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Con sói nâu nhảy qua con chó lười.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Dji pou magnî do vêre, çoula m' freut nén må.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "איך קען עסן גלאָז און עס טוט מיר נישט װײ.",
+ "Result": [
+ 0,
+ 3
+ ]
+ },
+ {
+ "Text": "Mo lè je̩ dígí, kò ní pa mí lára.",
+ "Result": [
+ 0,
+ 2
+ ]
+ },
+ {
+ "Text": "Saya boleh makan kaca dan ia tidak mencederakan saya.",
+ "Result": [
+ 0,
+ 4
+ ]
+ }
+ ],
+ "Faces": [
+ {
+ "Text": "نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 66,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 66,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "আমি কাঁচ খেতে পারি, তাতে আমার কোনো ক্ষতি হয় না।",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 18,
+ "Face": "Lohit Bengali"
+ },
+ {
+ "Offset": 18,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 20,
+ "Length": 27,
+ "Face": "Lohit Bengali"
+ }
+ ]
+ },
+ {
+ "Text": "Ek kan glas eet, maar dit doen my nie skade nie.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Gvxam mincetu apocikvyeh: ñizol ce mamvj ka raq kuse bafkeh mew.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 64,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "I koh Glos esa, und es duard ma ned wei.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Под южно дърво, цъфтящо в синьо, бягаше малко пухкаво зайче.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 60,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Mi save kakae glas, hemi no save katem mi.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ཤེལ་སྒོ་ཟ་ནས་ང་ན་གི་མ་རེད།",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 26,
+ "Face": "Noto Serif Tibetan"
+ }
+ ]
+ },
+ {
+ "Text": "Fin džip, gluh jež i čvrst konjić dođoše bez moljca.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Jove xef, porti whisky amb quinze glaçons d'hidrogen, coi!",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 58,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Siña yo' chumocho krestat, ti ha na'lalamen yo'.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Příliš žluťoučký kůň úpěl ďábelské ódy.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Dw i'n gallu bwyta gwydr, 'dyw e ddim yn gwneud dolur i mi.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 59,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 88,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 64,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "މާއްދާ 1 – ހުރިހާ އިންސާނުން ވެސް އުފަންވަނީ، ދަރަޖަ އާއި ޙައްޤު ތަކުގައި މިނިވަންކަމާއި ހަމަހަމަކަން ލިބިގެންވާ ބައެއްގެ ގޮތުގައެވެ.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 11,
+ "Length": 121,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 8,
+ "Length": 3,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 7,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 0,
+ "Length": 7,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 132,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Θέλει αρετή και τόλμη η ελευθερία. (Ανδρέας Κάλβος)",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 51,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "The quick brown fox jumps over the lazy dog.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 44,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Ich canne glas eten and hit hirtiþ me nouȝt.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 41,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 42,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Eĥoŝanĝo ĉiuĵaŭde.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 18,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Jovencillo emponzoñado de whisky: ¡qué figurota exhibe!",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 55,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "See väike mölder jõuab rongile hüpata.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 38,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Kristala jan dezaket, ez dit minik ematen.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "«الا یا اَیُّها السّاقی! اَدِرْ کَأساً وَ ناوِلْها!» که عشق آسان نمود اوّل، ولی افتاد مشکل‌ها!",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 54,
+ "Length": 40,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 51,
+ "Length": 3,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 25,
+ "Length": 26,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 23,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 1,
+ "Length": 22,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 94,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Viekas kettu punaturkki laiskan koiran takaa kurkki.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Voix ambiguë d'un cœur qui, au zéphyr, préfère les jattes de kiwis.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 67,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Je puis mangier del voirre. Ne me nuit.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Chuaigh bé mhórshách le dlúthspád fíorfhinn trí hata mo dhea-phorcáin bhig.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 75,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "S urrainn dhomh gloinne ithe; cha ghoirtich i mi.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 49,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Eu podo xantar cristais e non cortarme.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "𐌼𐌰𐌲 𐌲𐌻𐌴𐍃 𐌹̈𐍄𐌰𐌽, 𐌽𐌹 𐌼𐌹𐍃 𐍅𐌿 𐌽𐌳𐌰𐌽 𐌱𐍂𐌹𐌲𐌲𐌹𐌸.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 10,
+ "Face": "FreeSans"
+ },
+ {
+ "Offset": 10,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 11,
+ "Length": 3,
+ "Face": "FreeSans"
+ },
+ {
+ "Offset": 14,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 16,
+ "Length": 22,
+ "Face": "FreeSans"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Foddym gee glonney agh cha jean eh gortaghey mee.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 49,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Hiki iaʻu ke ʻai i ke aniani; ʻaʻole nō lā au e ʻeha.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 7,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 7,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 8,
+ "Length": 5,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 13,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 14,
+ "Length": 16,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 30,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 31,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 32,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 33,
+ "Length": 15,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 48,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 49,
+ "Length": 4,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "דג סקרן שט לו בים זך אך לפתע פגש חבורה נחמדה שצצה כך.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 52,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "नहीं नजर किसी की बुरी नहीं किसी का मुँह काला जो करे सो उपर वाला",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 63,
+ "Face": "Lohit Devanagari"
+ }
+ ]
+ },
+ {
+ "Text": "Deblji krojač: zgužvah smeđ filc u tanjušni džepić.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 51,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Egy hűtlen vejét fülöncsípő, dühös mexikói úr Wesselényinél mázol Quitóban.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 75,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Կրնամ ապակի ուտել և ինծի անհանգիստ չըներ։",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "DejaVu Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Kæmi ný öxi hér ykist þjófum nú bæði víl og ádrepa",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 50,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Ma la volpe, col suo balzo, ha raggiunto il quieto Fido.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 56,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Chruu, a kwik di kwik brong fox a jomp huova di liezi daag de, yu no siit?",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 74,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Aku isa mangan beling tanpa lara.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 33,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "მინას ვჭამ და არა მტკივა.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 24,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 24,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ನಾನು ಗಾಜನ್ನು ತಿನ್ನಬಲ್ಲೆ ಮತ್ತು ಅದರಿಂದ ನನಗೆ ನೋವಾಗುವುದಿಲ್ಲ.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 55,
+ "Face": "Lohit Kannada"
+ },
+ {
+ "Offset": 55,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "다람쥐 헌 쳇바퀴에 타고파",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 14,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "Mý a yl dybry gwéder hag éf ny wra ow ankenya.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 46,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Sic surgens, dux, zelotypos quam karus haberis",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 46,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Įlinkdama fechtuotojo špaga sublykčiojusi pragręžė apvalų arbūzą.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 65,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Sarkanās jūrascūciņas peld pa jūru.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 35,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "E koʻana e kai i te karahi, mea ʻā, ʻaʻe hauhau.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 4,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 4,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 5,
+ "Length": 27,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 32,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 33,
+ "Length": 3,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 36,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 37,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 39,
+ "Length": 9,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Можам да јадам стакло, а не ме штета.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 37,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "വേദനയില്ലാതെ കുപ്പിചില്ലു് എനിയ്ക്കു് കഴിയ്ക്കാം.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Meera"
+ },
+ {
+ "Offset": 48,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ᠪᠢ ᠰᠢᠯᠢ ᠢᠳᠡᠶᠦ ᠴᠢᠳᠠᠨᠠ ᠂ ᠨᠠᠳᠤᠷ ᠬᠣᠤᠷᠠᠳᠠᠢ ᠪᠢᠰᠢ",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Noto Sans Mongolian"
+ }
+ ]
+ },
+ {
+ "Text": "मी काच खाऊ शकतो, मला ते दुखत नाही.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 15,
+ "Face": "Lohit Devanagari"
+ },
+ {
+ "Offset": 15,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 17,
+ "Length": 16,
+ "Face": "Lohit Devanagari"
+ },
+ {
+ "Offset": 33,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Saya boleh makan kaca dan ia tidak mencederakan saya.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 53,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "M' pozz magna' o'vetr, e nun m' fa mal.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 66,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Eg kan eta glas utan å skada meg.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 33,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 66,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Tsésǫʼ yishą́ągo bííníshghah dóó doo shił neezgai da.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 4,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 4,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 5,
+ "Length": 2,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 7,
+ "Length": 5,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 12,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 13,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Pòdi manjar de veire, me nafrariá pas.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 38,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ମୁଁ କାଚ ଖାଇପାରେ ଏବଂ ତାହା ମୋର କ୍ଷତି କରିନଥାଏ।.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 43,
+ "Face": "Lohit Odia"
+ },
+ {
+ "Offset": 43,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ਮੈਂ ਗਲਾਸ ਖਾ ਸਕਦਾ ਹਾਂ ਅਤੇ ਇਸ ਨਾਲ ਮੈਨੂੰ ਕੋਈ ਤਕਲੀਫ ਨਹੀਂ.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Lohit Gurmukhi"
+ },
+ {
+ "Offset": 52,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Pchnąć w tę łódź jeża lub ośm skrzyń fig.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Vejam a bruxa da raposa Salta-Pocinhas e o cão feliz que dorme regalado.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 72,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "À noite, vovô Kowalsky vê o ímã cair no pé do pingüim queixoso e vovó põe açúcar no chá de tâmaras do jabuti feliz.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 115,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Fumegând hipnotic sașiul azvârle mreje în bălți.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "В чащах юга жил бы цитрус? Да, но фальшивый экземпляр!",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 54,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "काचं शक्नोम्यत्तुम् । नोपहिनस्ति माम् ॥",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Lohit Devanagari"
+ }
+ ]
+ },
+ {
+ "Text": "Puotsu mangiari u vitru, nun mi fa mali.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Starý kôň na hŕbe kníh žuje tíško povädnuté ruže, na stĺpe sa ďateľ učí kvákať novú ódu o živote.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 97,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Šerif bo za vajo spet kuhal domače žgance.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Unë mund të ha qelq dhe nuk më gjen gjë.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Чешће цeђење мрeжастим џаком побољшава фертилизацију генских хибрида.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 7,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 7,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 8,
+ "Length": 7,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 15,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 16,
+ "Length": 53,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Flygande bäckasiner söka strax hwila på mjuka tuvor.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "I kå Glas frässa, ond des macht mr nix!",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "நான் கண்ணாடி சாப்பிடுவேன், அதனால் எனக்கு ஒரு கேடும் வராது.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 25,
+ "Face": "Lohit Tamil"
+ },
+ {
+ "Offset": 25,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 27,
+ "Length": 30,
+ "Face": "Lohit Tamil"
+ },
+ {
+ "Offset": 57,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "నేను గాజు తినగలను అయినా నాకు యేమీ కాదు.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 38,
+ "Face": "Lohit Telugu"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Kaya kong kumain nang bubog at hindi ako masaktan.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 50,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Pijamalı hasta yağız şoföre çabucak güvendi.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 44,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Metumi awe tumpan, ɜnyɜ me hwee.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 19,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 19,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 20,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 22,
+ "Length": 2,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 24,
+ "Length": 8,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Чуєш їх, доцю, га? Кумедна ж ти, прощайся без ґольфів!",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 54,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "میں کانچ کھا سکتا ہوں اور مجھے تکلیف نہیں ہوتی ۔",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 47,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 43,
+ "Length": 4,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 42,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 39,
+ "Length": 3,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 31,
+ "Length": 7,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 29,
+ "Length": 2,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 19,
+ "Length": 10,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 18,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 0,
+ "Length": 18,
+ "Face": "DejaVu Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Mi posso magnare el vetro, no'l me fa mae.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Con sói nâu nhảy qua con chó lười.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 14,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 14,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 15,
+ "Length": 15,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 30,
+ "Length": 2,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 32,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Dji pou magnî do vêre, çoula m' freut nén må.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 45,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "איך קען עסן גלאָז און עס טוט מיר נישט װײ.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 40,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Mo lè je̩ dígí, kò ní pa mí lára.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 8,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 8,
+ "Length": 2,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 10,
+ "Length": 23,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Saya boleh makan kaca dan ia tidak mencederakan saya.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 53,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ខ្ញុំអាចញុំកញ្ចក់បាន ដោយគ្មានបញ្ហារ",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 35,
+ "Face": "Khmer OS"
+ }
+ ]
+ },
+ {
+ "Text": "いろはにほへと ちりぬるを 色は匂へど 散りぬるを",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 14,
+ "Face": "TakaoPGothic"
+ },
+ {
+ "Offset": 14,
+ "Length": 1,
+ "Face": "Noto Sans CJK JP"
+ },
+ {
+ "Offset": 15,
+ "Length": 1,
+ "Face": "TakaoPGothic"
+ },
+ {
+ "Offset": 16,
+ "Length": 1,
+ "Face": "Noto Sans CJK JP"
+ },
+ {
+ "Offset": 17,
+ "Length": 3,
+ "Face": "TakaoPGothic"
+ },
+ {
+ "Offset": 20,
+ "Length": 1,
+ "Face": "Noto Sans CJK JP"
+ },
+ {
+ "Offset": 21,
+ "Length": 4,
+ "Face": "TakaoPGothic"
+ }
+ ]
+ },
+ {
+ "Text": ".o'i mu xagji sofybakni cu zvati le purdi",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ຂອ້ຍກິນແກ້ວໄດ້ໂດຍທີ່ມັນບໍ່ໄດ້ເຮັດໃຫ້ຂອ້ຍເຈັບ",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 44,
+ "Face": "DejaVu Sans"
+ }
+ ]
+ },
+ {
+ "Text": "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า - กว่าบรรดาฝูงสัตว์เดรัจฉาน - จงฝ่าฟันพัฒนาวิชาการ อย่าล้างผลาญฤๅเข่นฆ่าบีฑาใคร - ไม่ถือโทษโกรธแช่งซัดฮึดฮัดด่า - หัดอภัยเหมือนกีฬาอัชฌาสัย - ปฏิบัติประพฤติกฎกำหนดใจ - พูดจาให้จ๊ะ ๆ จ๋า ๆ น่าฟังเอยฯ",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 32,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 32,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 34,
+ "Length": 26,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 60,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 62,
+ "Length": 50,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 112,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 114,
+ "Length": 30,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 144,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 146,
+ "Length": 26,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 172,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 174,
+ "Length": 24,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 198,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 200,
+ "Length": 30,
+ "Face": "Loma"
+ }
+ ]
+ },
+ {
+ "Text": "Pa's wijze lynx bezag vroom het fikse aquaduct.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 47,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Ch'peux mingi du verre, cha m'foé mie n'ma.",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 43,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不伤身体。",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不傷身體。",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不伤身体。",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不傷身體。",
+ "Weight": 400,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 66,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 66,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "আমি কাঁচ খেতে পারি, তাতে আমার কোনো ক্ষতি হয় না।",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 18,
+ "Face": "Mukti"
+ },
+ {
+ "Offset": 18,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 20,
+ "Length": 27,
+ "Face": "Mukti"
+ }
+ ]
+ },
+ {
+ "Text": "Ek kan glas eet, maar dit doen my nie skade nie.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Gvxam mincetu apocikvyeh: ñizol ce mamvj ka raq kuse bafkeh mew.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 64,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "I koh Glos esa, und es duard ma ned wei.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Под южно дърво, цъфтящо в синьо, бягаше малко пухкаво зайче.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 60,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Mi save kakae glas, hemi no save katem mi.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ཤེལ་སྒོ་ཟ་ནས་ང་ན་གི་མ་རེད།",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 26,
+ "Face": "Noto Serif Tibetan"
+ }
+ ]
+ },
+ {
+ "Text": "Fin džip, gluh jež i čvrst konjić dođoše bez moljca.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Jove xef, porti whisky amb quinze glaçons d'hidrogen, coi!",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 58,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Siña yo' chumocho krestat, ti ha na'lalamen yo'.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Příliš žluťoučký kůň úpěl ďábelské ódy.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Dw i'n gallu bwyta gwydr, 'dyw e ddim yn gwneud dolur i mi.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 59,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 88,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 64,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "މާއްދާ 1 – ހުރިހާ އިންސާނުން ވެސް އުފަންވަނީ، ދަރަޖަ އާއި ޙައްޤު ތަކުގައި މިނިވަންކަމާއި ހަމަހަމަކަން ލިބިގެންވާ ބައެއްގެ ގޮތުގައެވެ.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 11,
+ "Length": 121,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 8,
+ "Length": 3,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 7,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 0,
+ "Length": 7,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 132,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Θέλει αρετή και τόλμη η ελευθερία. (Ανδρέας Κάλβος)",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 51,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "The quick brown fox jumps over the lazy dog.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 44,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Ich canne glas eten and hit hirtiþ me nouȝt.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 41,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 42,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Eĥoŝanĝo ĉiuĵaŭde.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 18,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Jovencillo emponzoñado de whisky: ¡qué figurota exhibe!",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 55,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "See väike mölder jõuab rongile hüpata.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 38,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Kristala jan dezaket, ez dit minik ematen.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "«الا یا اَیُّها السّاقی! اَدِرْ کَأساً وَ ناوِلْها!» که عشق آسان نمود اوّل، ولی افتاد مشکل‌ها!",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 54,
+ "Length": 40,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 51,
+ "Length": 3,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 25,
+ "Length": 26,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 23,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 1,
+ "Length": 22,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 94,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Viekas kettu punaturkki laiskan koiran takaa kurkki.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Voix ambiguë d'un cœur qui, au zéphyr, préfère les jattes de kiwis.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 67,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Je puis mangier del voirre. Ne me nuit.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Chuaigh bé mhórshách le dlúthspád fíorfhinn trí hata mo dhea-phorcáin bhig.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 75,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "S urrainn dhomh gloinne ithe; cha ghoirtich i mi.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 49,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Eu podo xantar cristais e non cortarme.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "𐌼𐌰𐌲 𐌲𐌻𐌴𐍃 𐌹̈𐍄𐌰𐌽, 𐌽𐌹 𐌼𐌹𐍃 𐍅𐌿 𐌽𐌳𐌰𐌽 𐌱𐍂𐌹𐌲𐌲𐌹𐌸.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 10,
+ "Face": "FreeSans"
+ },
+ {
+ "Offset": 10,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 11,
+ "Length": 3,
+ "Face": "FreeSans"
+ },
+ {
+ "Offset": 14,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 16,
+ "Length": 22,
+ "Face": "FreeSans"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Foddym gee glonney agh cha jean eh gortaghey mee.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 49,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Hiki iaʻu ke ʻai i ke aniani; ʻaʻole nō lā au e ʻeha.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 7,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 7,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 8,
+ "Length": 5,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 13,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 14,
+ "Length": 16,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 30,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 31,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 32,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 33,
+ "Length": 15,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 48,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 49,
+ "Length": 4,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "דג סקרן שט לו בים זך אך לפתע פגש חבורה נחמדה שצצה כך.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 52,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "नहीं नजर किसी की बुरी नहीं किसी का मुँह काला जो करे सो उपर वाला",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 63,
+ "Face": "Annapurna SIL"
+ }
+ ]
+ },
+ {
+ "Text": "Deblji krojač: zgužvah smeđ filc u tanjušni džepić.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 51,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Egy hűtlen vejét fülöncsípő, dühös mexikói úr Wesselényinél mázol Quitóban.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 75,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Կրնամ ապակի ուտել և ինծի անհանգիստ չըներ։",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "DejaVu Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Kæmi ný öxi hér ykist þjófum nú bæði víl og ádrepa",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 50,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Ma la volpe, col suo balzo, ha raggiunto il quieto Fido.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 56,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Chruu, a kwik di kwik brong fox a jomp huova di liezi daag de, yu no siit?",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 74,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Aku isa mangan beling tanpa lara.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 33,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "მინას ვჭამ და არა მტკივა.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 24,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 24,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ನಾನು ಗಾಜನ್ನು ತಿನ್ನಬಲ್ಲೆ ಮತ್ತು ಅದರಿಂದ ನನಗೆ ನೋವಾಗುವುದಿಲ್ಲ.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 55,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 55,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "다람쥐 헌 쳇바퀴에 타고파",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 14,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "Mý a yl dybry gwéder hag éf ny wra ow ankenya.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 46,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Sic surgens, dux, zelotypos quam karus haberis",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 46,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Įlinkdama fechtuotojo špaga sublykčiojusi pragręžė apvalų arbūzą.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 65,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Sarkanās jūrascūciņas peld pa jūru.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 35,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "E koʻana e kai i te karahi, mea ʻā, ʻaʻe hauhau.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 4,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 4,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 5,
+ "Length": 27,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 32,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 33,
+ "Length": 3,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 36,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 37,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 39,
+ "Length": 9,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Можам да јадам стакло, а не ме штета.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 37,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "വേദനയില്ലാതെ കുപ്പിചില്ലു് എനിയ്ക്കു് കഴിയ്ക്കാം.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Manjari"
+ },
+ {
+ "Offset": 48,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ᠪᠢ ᠰᠢᠯᠢ ᠢᠳᠡᠶᠦ ᠴᠢᠳᠠᠨᠠ ᠂ ᠨᠠᠳᠤᠷ ᠬᠣᠤᠷᠠᠳᠠᠢ ᠪᠢᠰᠢ",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Noto Sans Mongolian"
+ }
+ ]
+ },
+ {
+ "Text": "मी काच खाऊ शकतो, मला ते दुखत नाही.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 15,
+ "Face": "Annapurna SIL"
+ },
+ {
+ "Offset": 15,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 17,
+ "Length": 16,
+ "Face": "Annapurna SIL"
+ },
+ {
+ "Offset": 33,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Saya boleh makan kaca dan ia tidak mencederakan saya.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 53,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "M' pozz magna' o'vetr, e nun m' fa mal.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 66,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Eg kan eta glas utan å skada meg.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 33,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 66,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Tsésǫʼ yishą́ągo bííníshghah dóó doo shił neezgai da.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 4,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 4,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 5,
+ "Length": 2,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 7,
+ "Length": 5,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 12,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 13,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Pòdi manjar de veire, me nafrariá pas.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 38,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ମୁଁ କାଚ ଖାଇପାରେ ଏବଂ ତାହା ମୋର କ୍ଷତି କରିନଥାଏ।.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 43,
+ "Face": "Noto Sans Oriya"
+ },
+ {
+ "Offset": 43,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ਮੈਂ ਗਲਾਸ ਖਾ ਸਕਦਾ ਹਾਂ ਅਤੇ ਇਸ ਨਾਲ ਮੈਨੂੰ ਕੋਈ ਤਕਲੀਫ ਨਹੀਂ.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 52,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Pchnąć w tę łódź jeża lub ośm skrzyń fig.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Vejam a bruxa da raposa Salta-Pocinhas e o cão feliz que dorme regalado.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 72,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "À noite, vovô Kowalsky vê o ímã cair no pé do pingüim queixoso e vovó põe açúcar no chá de tâmaras do jabuti feliz.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 115,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Fumegând hipnotic sașiul azvârle mreje în bălți.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 48,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "В чащах юга жил бы цитрус? Да, но фальшивый экземпляр!",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 54,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "काचं शक्नोम्यत्तुम् । नोपहिनस्ति माम् ॥",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Annapurna SIL"
+ }
+ ]
+ },
+ {
+ "Text": "Puotsu mangiari u vitru, nun mi fa mali.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Starý kôň na hŕbe kníh žuje tíško povädnuté ruže, na stĺpe sa ďateľ učí kvákať novú ódu o živote.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 97,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Šerif bo za vajo spet kuhal domače žgance.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Unë mund të ha qelq dhe nuk më gjen gjë.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Чешће цeђење мрeжастим џаком побољшава фертилизацију генских хибрида.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 7,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 7,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 8,
+ "Length": 7,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 15,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 16,
+ "Length": 53,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Flygande bäckasiner söka strax hwila på mjuka tuvor.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 52,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "I kå Glas frässa, ond des macht mr nix!",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 39,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "நான் கண்ணாடி சாப்பிடுவேன், அதனால் எனக்கு ஒரு கேடும் வராது.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 25,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 25,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 27,
+ "Length": 30,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 57,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "నేను గాజు తినగలను అయినా నాకు యేమీ కాదు.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 38,
+ "Face": "Noto Sans Telugu"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Kaya kong kumain nang bubog at hindi ako masaktan.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 50,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Pijamalı hasta yağız şoföre çabucak güvendi.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 44,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Metumi awe tumpan, ɜnyɜ me hwee.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 19,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 19,
+ "Length": 1,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 20,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 22,
+ "Length": 2,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 24,
+ "Length": 8,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Чуєш їх, доцю, га? Кумедна ж ти, прощайся без ґольфів!",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 54,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "میں کانچ کھا سکتا ہوں اور مجھے تکلیف نہیں ہوتی ۔",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 47,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 43,
+ "Length": 4,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 42,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 39,
+ "Length": 3,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 38,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 31,
+ "Length": 7,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 29,
+ "Length": 2,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 19,
+ "Length": 10,
+ "Face": "DejaVu Sans"
+ },
+ {
+ "Offset": 18,
+ "Length": 1,
+ "Face": "FreeSerif"
+ },
+ {
+ "Offset": 0,
+ "Length": 18,
+ "Face": "DejaVu Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Mi posso magnare el vetro, no'l me fa mae.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 42,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Con sói nâu nhảy qua con chó lười.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 14,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 14,
+ "Length": 1,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 15,
+ "Length": 15,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 30,
+ "Length": 2,
+ "Face": "TeX Gyre Heros"
+ },
+ {
+ "Offset": 32,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Dji pou magnî do vêre, çoula m' freut nén må.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 45,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "איך קען עסן גלאָז און עס טוט מיר נישט װײ.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 40,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 40,
+ "Length": 1,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Mo lè je̩ dígí, kò ní pa mí lára.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 8,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 8,
+ "Length": 2,
+ "Face": "Arimo"
+ },
+ {
+ "Offset": 10,
+ "Length": 23,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Saya boleh makan kaca dan ia tidak mencederakan saya.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 53,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": ".o'i mu xagji sofybakni cu zvati le purdi",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 41,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "ຂອ້ຍກິນແກ້ວໄດ້ໂດຍທີ່ມັນບໍ່ໄດ້ເຮັດໃຫ້ຂອ້ຍເຈັບ",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 44,
+ "Face": "DejaVu Sans"
+ }
+ ]
+ },
+ {
+ "Text": "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า - กว่าบรรดาฝูงสัตว์เดรัจฉาน - จงฝ่าฟันพัฒนาวิชาการ อย่าล้างผลาญฤๅเข่นฆ่าบีฑาใคร - ไม่ถือโทษโกรธแช่งซัดฮึดฮัดด่า - หัดอภัยเหมือนกีฬาอัชฌาสัย - ปฏิบัติประพฤติกฎกำหนดใจ - พูดจาให้จ๊ะ ๆ จ๋า ๆ น่าฟังเอยฯ",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 32,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 32,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 34,
+ "Length": 26,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 60,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 62,
+ "Length": 50,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 112,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 114,
+ "Length": 30,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 144,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 146,
+ "Length": 26,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 172,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 174,
+ "Length": 24,
+ "Face": "Loma"
+ },
+ {
+ "Offset": 198,
+ "Length": 2,
+ "Face": "Nimbus Sans"
+ },
+ {
+ "Offset": 200,
+ "Length": 30,
+ "Face": "Loma"
+ }
+ ]
+ },
+ {
+ "Text": "Pa's wijze lynx bezag vroom het fikse aquaduct.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 47,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "Ch'peux mingi du verre, cha m'foé mie n'ma.",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 43,
+ "Face": "Nimbus Sans"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不伤身体。",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不傷身體。",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不伤身体。",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ },
+ {
+ "Text": "我能吞下玻璃而不傷身體。",
+ "Weight": 700,
+ "Runs": [
+ {
+ "Offset": 0,
+ "Length": 12,
+ "Face": "Noto Sans CJK JP"
+ }
+ ]
+ }
+ ],
+ "Splits": [
+ {
+ "MaxWidth": 60,
+ "ResumeAt": 6,
+ "FirstLineRTL": false,
+ "Length": 6
+ },
+ {
+ "MaxWidth": 70,
+ "ResumeAt": 10,
+ "FirstLineRTL": false,
+ "Length": 9
+ },
+ {
+ "MaxWidth": 80,
+ "ResumeAt": 10,
+ "FirstLineRTL": false,
+ "Length": 9
+ },
+ {
+ "MaxWidth": 90,
+ "ResumeAt": 10,
+ "FirstLineRTL": false,
+ "Length": 9
+ }
+ ],
+ "Baseline": 0.7998047,
+ "SpaceHeight": {
+ "Height": 1,
+ "Baseline": 0.7998047
+ },
+ "ForcedBreaks": [
+ {
+ "Text": "test\n256",
+ "Length": 4,
+ "ResumeAt": 5,
+ "Width": 40
+ },
+ {
+ "Text": "\n",
+ "Length": 0,
+ "ResumeAt": 1,
+ "Width": 0
+ }
+ ]
+ }

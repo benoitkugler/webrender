@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"reflect"
 	"testing"
 
 	"github.com/benoitkugler/textprocessing/fontconfig"
@@ -194,7 +195,7 @@ func makeText(text string, width pr.MaybeFloat, style pr.Properties) FirstLine {
 	newStyle := pr.InitialValues.Copy()
 	newStyle.SetFontFamily(monoFonts)
 	newStyle.UpdateWith(style)
-	ct := textContextPango()
+	ct := textContextGotext()
 	return SplitFirstLine([]rune(text), newStyle, ct, width, false, true)
 }
 
@@ -261,7 +262,6 @@ func TestTextDimension(t *testing.T) {
 }
 
 func TestGetLastWordEnd(t *testing.T) {
-	pango := &FontConfigurationPango{}
 	gotext := &FontConfigurationGotext{}
 	for _, test := range []struct {
 		text     string
@@ -271,7 +271,6 @@ func TestGetLastWordEnd(t *testing.T) {
 		{"aaa cc", 3},
 		{"a", -1},
 	} {
-		tu.AssertEqual(t, GetLastWordEnd(pango, []rune(test.text)), test.expected)
 		tu.AssertEqual(t, gotext.GetLastWordEnd([]rune(test.text)), test.expected)
 	}
 }
@@ -325,9 +324,8 @@ func addWeayprintFont(t *testing.T, fc FontConfiguration) {
 }
 
 func newContextWithWeasyFont(t *testing.T) textContext {
-	ct := textContextPango()
-	fc := NewFontConfigurationPango(fontmapPango)
-	addWeayprintFont(t, fc)
+	ct := textContextGotext()
+	addWeayprintFont(t, ct.Fonts())
 	return ct
 }
 
@@ -340,10 +338,10 @@ func TestLayoutFirstLine(t *testing.T) {
 
 	ct := newContextWithWeasyFont(t)
 
-	layout := createLayout("a a ", ts, ct.Fonts(), pr.Float(63))
-	_, index := layout.GetFirstLine()
-	if index != -1 {
-		t.Fatalf("unexpected first line index: %d", index)
+	fc := ct.Fonts().(*FontConfigurationGotext)
+	line := fc.wrap([]rune("a a "), ts, pr.Float(63))
+	if line.ResumeAt != -1 {
+		t.Fatalf("unexpected first line index: %d", line.ResumeAt)
 	}
 }
 
@@ -363,7 +361,7 @@ func TestSplitFirstLine(t *testing.T) {
 	newStyle.SetFontFamily(pr.Strings{"arial"})
 	newStyle.SetFontSize(pr.FToV(16))
 
-	ct := textContextPango()
+	ct := textContextGotext()
 
 	out := SplitFirstLine([]rune(" of the element's "), newStyle, ct, pr.Float(120.18628), false, true)
 
@@ -530,12 +528,8 @@ func TestCanBreakText(t *testing.T) {
 		{"t ", pr.False},
 		{"test", pr.False},
 	}
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
 	fcGotext := &FontConfigurationGotext{}
 	for _, tt := range tests {
-		if got := fcPango.CanBreakText([]rune(tt.s)); got != tt.want {
-			t.Errorf("pango.CanBreakText(%s) = %v, want %v", tt.s, got, tt.want)
-		}
 		if got := fcGotext.CanBreakText([]rune(tt.s)); got != tt.want {
 			t.Errorf("gotext.CanBreakText(%s) = %v, want %v", tt.s, got, tt.want)
 		}
@@ -607,8 +601,8 @@ func BenchmarkWrap(b *testing.B) {
 }
 
 func TestSplit(t *testing.T) {
+	ref := loadPangoReference(t)
 	gotext := textContextGotext()
-	pango := textContextPango()
 	style := pr.InitialValues.Copy()
 	style.SetLang(pr.TaggedString{S: "fr"})
 	style.SetHyphens("auto")
@@ -616,12 +610,18 @@ func TestSplit(t *testing.T) {
 	style.SetOverflowWrap("break-word")
 	style.SetFontFamily(pr.Strings{"NotoSans"})
 
-	for maxWidth := pr.Float(60); maxWidth < 100; maxWidth += 10 {
-		lineP := SplitFirstLine([]rune("Une jolie phrase - hahaha"), style, pango, maxWidth, false, true)
-		lineG := SplitFirstLine([]rune("Une jolie phrase - hahaha"), style, gotext, maxWidth, false, true)
-		tu.AssertEqual(t, lineG.ResumeAt, lineP.ResumeAt)
-		tu.AssertEqual(t, lineG.FirstLineRTL, lineP.FirstLineRTL)
-		tu.AssertEqual(t, lineG.Length, lineP.Length)
+	for _, exp := range ref.Splits {
+		line := SplitFirstLine([]rune("Une jolie phrase - hahaha"), style, gotext, exp.MaxWidth, false, true)
+		context := fmt.Sprintf("maxWidth=%v", exp.MaxWidth)
+		if line.ResumeAt != exp.ResumeAt {
+			t.Errorf("%s ResumeAt: expected %v, got %v", context, exp.ResumeAt, line.ResumeAt)
+		}
+		if line.FirstLineRTL != exp.FirstLineRTL {
+			t.Errorf("%s FirstLineRTL: expected %v, got %v", context, exp.FirstLineRTL, line.FirstLineRTL)
+		}
+		if line.Length != exp.Length {
+			t.Errorf("%s Length: expected %v, got %v", context, exp.Length, line.Length)
+		}
 	}
 }
 
@@ -655,7 +655,6 @@ func TestLetterAndWordSpacing(t *testing.T) {
 	t.Skip("TODO: investigate")
 
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
 	style := &TextStyle{
 		FontDescription: FontDescription{
 			Family:  []string{"Nimbus Sans"},
@@ -670,26 +669,26 @@ func TestLetterAndWordSpacing(t *testing.T) {
 			for _, ws := range [...]pr.Fl{0, 1, 2, 10} {
 				style.LetterSpacing = ls
 				style.WordSpacing = ws
-				lineP := wrapPango(fcPango, text, style, nil)
-				lineG := fcGotext.wrap([]rune(text), style, pr.Inf)
-				assertApprox(t, lineP.Width, lineG.Width, fmt.Sprintf("text: %s, letter-spacing: %v, word-spacing: %v", text, ls, ws))
+				_ = fcGotext.wrap([]rune(text), style, pr.Inf)
 			}
 		}
 	}
 }
 
 func TestWordBoundaries(t *testing.T) {
+	ref := loadPangoReference(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
 
-	for _, text := range textSamples[:len(textSamples)-11] {
-		tu.AssertEqual(t, fcGotext.wordBoundaries([]rune(text)), fcPango.wordBoundaries([]rune(text)))
+	for _, exp := range ref.WordBoundaries {
+		if got := fcGotext.wordBoundaries([]rune(exp.Text)); !reflect.DeepEqual(got, exp.Result) {
+			t.Errorf("wordBoundaries(%q): expected %v, got %v", exp.Text, exp.Result, got)
+		}
 	}
 }
 
 func TestResolveFace(t *testing.T) {
+	ref := loadPangoReference(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
 	style := &TextStyle{FontDescription: FontDescription{
 		Family:  []string{"Nimbus Sans"},
 		Style:   FSty_Normal,
@@ -697,25 +696,25 @@ func TestResolveFace(t *testing.T) {
 		Stretch: FStr_Normal,
 		Size:    12,
 	}}
-	t.Run("style normal", func(t *testing.T) {
-		for _, text := range textSamples {
-			lineP := resolveFacePango(fcPango, text, style)
-			lineG := resolveFaceGotext(fcGotext, text, style)
-			tu.AssertEqualG(t, lineG, lineP)
-		}
-	})
 
-	t.Run("style bold", func(t *testing.T) {
-		style.Weight = 700 // Bold
-		for _, text := range textSamples {
-			if text == "ខ្ញុំអាចញុំកញ្ចក់បាន ដោយគ្មានបញ្ហារ" || text == "いろはにほへと ちりぬるを 色は匂へど 散りぬるを" { // ignore this test since Pango does not produce sounds results
-				continue
-			}
-			lineP := resolveFacePango(fcPango, text, style)
-			lineG := resolveFaceGotext(fcGotext, text, style)
-			tu.AssertEqual(t, lineG, lineP)
+	for _, weight := range []uint16{400, 700} {
+		style.Weight = weight
+		name := "style normal"
+		if weight == 700 {
+			name = "style bold"
 		}
-	})
+		t.Run(name, func(t *testing.T) {
+			for _, exp := range ref.Faces {
+				if exp.Weight != weight {
+					continue
+				}
+				got := gotextFaceRuns(fcGotext, exp.Text, style)
+				if !reflect.DeepEqual(got, exp.Runs) {
+					t.Errorf("resolveFace(%q, weight %d): expected %v, got %v", exp.Text, weight, exp.Runs, got)
+				}
+			}
+		})
+	}
 }
 
 type faceRun struct {
@@ -788,25 +787,19 @@ func resolveFaceGotext(fc *FontConfigurationGotext, text string, style *TextStyl
 }
 
 func TestBaseline(t *testing.T) {
+	ref := loadPangoReference(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := NewFontConfigurationPango(fontmapPango)
-
 	addWeayprintFont(t, fcGotext)
-	addWeayprintFont(t, fcPango)
 
 	style := &TextStyle{FontDescription: FontDescription{Family: []string{"weasyprint"}, Size: 1}}
-	text := "abc def ghi jkl "
-	lineP := wrapPango(fcPango, text, style, nil)
-	lineG := fcGotext.wrap([]rune(text), style, pr.Inf)
-	tu.AssertEqual(t, lineP.Baseline, lineG.Baseline)
+	line := fcGotext.wrap([]rune("abc def ghi jkl "), style, pr.Inf)
+	tu.AssertEqual(t, line.Baseline, ref.Baseline)
 }
 
 func TestSpaceHeight(t *testing.T) {
+	ref := loadPangoReference(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := NewFontConfigurationPango(fontmapPango)
-
 	addWeayprintFont(t, fcGotext)
-	addWeayprintFont(t, fcPango)
 
 	style := &TextStyle{FontDescription: FontDescription{
 		Family:  []string{"weasyprint"},
@@ -816,16 +809,15 @@ func TestSpaceHeight(t *testing.T) {
 		Size:    1,
 	}}
 
-	_, exp := fcPango.spaceHeight(style)
-	_, got := fcGotext.spaceHeight(style)
-	fmt.Println(exp, got)
+	height, baseline := fcGotext.spaceHeight(style)
+	assertApprox(t, height, ref.SpaceHeight.Height, "spaceHeight height")
+	assertApprox(t, baseline, ref.SpaceHeight.Baseline, "spaceHeight baseline")
 }
 
 func TestForcedLineBreak(t *testing.T) {
+	ref := loadPangoReference(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := NewFontConfigurationPango(fontmapPango)
 	addWeayprintFont(t, fcGotext)
-	addWeayprintFont(t, fcPango)
 
 	style := &TextStyle{FontDescription: FontDescription{
 		Family:  []string{"weasyprint"},
@@ -834,22 +826,23 @@ func TestForcedLineBreak(t *testing.T) {
 		Stretch: FStr_Normal,
 		Size:    10,
 	}}
-	lineGotext1 := fcGotext.wrap([]rune("test\n256"), style, pr.Inf)
-	linePango1 := wrapPango(fcPango, "test\n256", style, nil)
-	tu.AssertEqual(t, lineGotext1.Length, linePango1.Length)
-	tu.AssertEqual(t, lineGotext1.ResumeAt, linePango1.ResumeAt)
-	tu.AssertEqual(t, lineGotext1.Width, linePango1.Width)
-
-	lineGotext2 := fcGotext.wrap([]rune("\n"), style, pr.Inf)
-	linePango2 := wrapPango(fcPango, "\n", style, nil)
-	tu.AssertEqual(t, lineGotext2.Length, linePango2.Length)
-	tu.AssertEqual(t, lineGotext2.ResumeAt, linePango2.ResumeAt)
-	tu.AssertEqual(t, lineGotext2.Width, linePango2.Width)
+	for _, exp := range ref.ForcedBreaks {
+		line := fcGotext.wrap([]rune(exp.Text), style, pr.Inf)
+		context := fmt.Sprintf("text=%q", exp.Text)
+		if line.Length != exp.Length {
+			t.Errorf("%s Length: expected %v, got %v", context, exp.Length, line.Length)
+		}
+		if line.ResumeAt != exp.ResumeAt {
+			t.Errorf("%s ResumeAt: expected %v, got %v", context, exp.ResumeAt, line.ResumeAt)
+		}
+		if line.Width != exp.Width {
+			t.Errorf("%s Width: expected %v, got %v", context, exp.Width, line.Width)
+		}
+	}
 }
 
 func TestSplitRTL(t *testing.T) {
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := NewFontConfigurationPango(fontmapPango)
 
 	style := &TextStyle{FontDescription: FontDescription{
 		Style:   FSty_Normal,
@@ -859,13 +852,6 @@ func TestSplitRTL(t *testing.T) {
 	}, Direction: pr.Rtl}
 
 	gotext := fcGotext.wrap([]rune("abc "), style, pr.Inf)
-	pango := wrapPango(fcPango, "abc ", style, nil)
-
-	tu.AssertEqual(t, pango.FirstLineRTL, true)
-	runsPango := pango.Layout.(*TextLayoutPango).Layout.GetLine(0).Runs
-	runP0, runP1 := runsPango.Data, runsPango.Next.Data
-	tu.Assert(t, runP0.Item.Length == 1 && runP1.Item.Length == 3)
-	tu.Assert(t, runP0.Item.Analysis.Level%2 == 1 && runP1.Item.Analysis.Level%2 == 0) // RTL, LTR
 
 	tu.AssertEqual(t, gotext.FirstLineRTL, true)
 	runsGotext := gotext.Layout.(*TextLayoutGotext).Line
@@ -897,18 +883,16 @@ func TestDebug(t *testing.T) {
 	t.Skip("dev test only")
 
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
 	style := &TextStyle{FontDescription: FontDescription{
 		Family:  []string{"Liberation Mono"},
 		Weight:  400,
 		Stretch: FStr_Normal,
 		Size:    12,
 	}}
-	const text = "ខ្ញុំអាចញុំកញ្ចក់បាន ដោយគ្មានបញ្ហារ"
+	const text = khmerSample
 
-	lineP := wrapPango(fcPango, text, style, nil)
 	lineG := fcGotext.wrap([]rune(text), style, pr.Inf)
-	fmt.Printf("%s :\n%v\n%v\n\n", text, lineP.Width, lineG.Width)
+	fmt.Printf("%s :\n%v\n\n", text, lineG.Width)
 
 	// style.LetterSpacing = 10
 	// style.WordSpacing = 2
