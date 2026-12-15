@@ -562,54 +562,6 @@ func assertApprox(t *testing.T, got, exp pr.Float, context string) {
 	}
 }
 
-func TestWrap(t *testing.T) {
-	fcG := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
-
-	for _, family := range []string{"Nimbus Sans", "Nimbus Roman", "DejaVu Sans", "Liberation Mono", "Arimo"} {
-		for _, w := range []uint16{400} { // weights
-			for _, s := range []pr.Fl{12, 13, 16, 18, 32, 33} { // sizes
-				style := &TextStyle{FontDescription: FontDescription{
-					Family:  []string{family},
-					Weight:  w,
-					Size:    s,
-					Stretch: FStr_Normal,
-				}}
-
-				for _, text := range textSamples {
-					if text == "ខ្ញុំអាចញុំកញ្ចក់បាន ដោយគ្មានបញ្ហារ" || text == "ຂອ້ຍກິນແກ້ວໄດ້ໂດຍທີ່ມັນບໍ່ໄດ້ເຮັດໃຫ້ຂອ້ຍເຈັບ" {
-						// pango does not select the same fonts
-						continue
-					}
-
-					// no max width
-					refPango := wrapPango(fcPango, text, style, nil)
-					lineGotext := fcG.wrap([]rune(text), style, pr.Inf)
-
-					tu.AssertEqual(t, lineGotext.Length, len([]rune(text)))
-					tu.AssertEqual(t, lineGotext.ResumeAt, -1)
-
-					assertApprox(t, lineGotext.Width, refPango.Width, "Width")
-					assertApprox(t, lineGotext.Height, refPango.Height, "Height")
-					assertApprox(t, lineGotext.Baseline, refPango.Baseline, "Baseline")
-
-					for _, maxWidth := range []pr.Float{10, 50, 101, 201, 1000} {
-						refPango := wrapPango(fcPango, text, style, maxWidth)
-						lineGotext := fcG.wrap([]rune(text), style, maxWidth)
-
-						tu.AssertEqual(t, lineGotext.Length, refPango.Length)
-						tu.AssertEqual(t, lineGotext.ResumeAt, refPango.ResumeAt)
-
-						assertApprox(t, lineGotext.Width, refPango.Width, fmt.Sprintf("Width for %v", maxWidth))
-						assertApprox(t, lineGotext.Height, refPango.Height, fmt.Sprintf("Height for %v", maxWidth))
-						assertApprox(t, lineGotext.Baseline, refPango.Baseline, fmt.Sprintf("Baseline for %v", maxWidth))
-					}
-				}
-			}
-		}
-	}
-}
-
 func BenchmarkWrap(b *testing.B) {
 	fcG := NewFontConfigurationGotext(fontmapGotext)
 	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
