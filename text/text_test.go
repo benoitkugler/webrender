@@ -822,29 +822,3 @@ func TestSegmentRTL(t *testing.T) {
 	tu.Assert(t, len(runs) == 2 && runs[0].Face == runs[1].Face) // dont change for "\u200f"
 	tu.AssertEqualG(t, gotext.Height, 10)
 }
-
-func TestDebug(t *testing.T) {
-	t.Skip("dev test only")
-
-	fcGotext := NewFontConfigurationGotext(fontmapGotext)
-	style := &TextStyle{FontDescription: FontDescription{
-		Family:  []string{"Liberation Mono"},
-		Weight:  400,
-		Stretch: FStr_Normal,
-		Size:    12,
-	}}
-	const text = khmerSample
-
-	lineG := fcGotext.wrap([]rune(text), style, pr.Inf)
-	fmt.Printf("%s :\n%v\n\n", text, lineG.Width)
-
-	// style.LetterSpacing = 10
-	// style.WordSpacing = 2
-	// lineG = fcGotext.wrap([]rune(text), style, pr.Inf)
-	// fmt.Printf("%s :\n%v\n\n", text, lineG.Width)
-
-	// style.LetterSpacing = 10
-	// style.WordSpacing = 4
-	// lineG = fcGotext.wrap([]rune(text), style, pr.Inf)
-	// fmt.Printf("%s :\n%v\n\n", text, lineG.Width)
-}
