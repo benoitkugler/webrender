@@ -7,8 +7,6 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/benoitkugler/textprocessing/fontconfig"
-	"github.com/benoitkugler/textprocessing/pango/fcfonts"
 	pr "github.com/benoitkugler/webrender/css/properties"
 	"github.com/benoitkugler/webrender/css/validation"
 	"github.com/benoitkugler/webrender/text/hyphen"
@@ -23,12 +21,7 @@ var (
 	monoFonts = pr.Strings{"DejaVu Sans Mono", "monospace"}
 )
 
-const fontmapCache = "testdata/cache.fc"
-
-var (
-	fontmapPango  *fcfonts.FontMap
-	fontmapGotext *fontscan.FontMap
-)
+var fontmapGotext *fontscan.FontMap
 
 var textSamples = [...]string{
 	"نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق.",
@@ -145,21 +138,8 @@ var textSamples = [...]string{
 }
 
 func init() {
-	// this command has to run once
-	// fmt.Println("Scanning fonts...")
-	// _, err := fontconfig.ScanAndCache(fontmapCache)
-	// if err != nil {
-	// 	panic(err)
-	// }
-
-	fs, err := fontconfig.LoadFontsetFile(fontmapCache)
-	if err != nil {
-		panic(err)
-	}
-	fontmapPango = fcfonts.NewFontMap(fontconfig.Standard, fs)
-
 	fontmapGotext = fontscan.NewFontMap(log.New(io.Discard, "", 0))
-	err = fontmapGotext.UseSystemFonts("testdata")
+	err := fontmapGotext.UseSystemFonts("testdata")
 	if err != nil {
 		panic(err)
 	}
@@ -174,10 +154,6 @@ func assert(t *testing.T, b bool, msg string) {
 type textContext struct {
 	fc   FontConfiguration
 	dict map[HyphenDictKey]hyphen.Hyphener
-}
-
-func textContextPango() textContext {
-	return textContext{&FontConfigurationPango{fontmap: fontmapPango}, make(map[HyphenDictKey]hyphen.Hyphener)}
 }
 
 func textContextGotext() textContext {
@@ -284,10 +260,8 @@ func TestHeightAndBaseline(t *testing.T) {
 	newStyle.SetFontFamily(families)
 
 	newStyle.SetFontSize(pr.FToV(36))
-	// ct := textContextPango()
 	ct := textContextGotext()
 
-	// fc := NewFontConfigurationPango(fontmapPango)
 	for _, desc := range []validation.FontFaceDescriptors{
 		{Src: []pr.TaggedString{{Tag: pr.External, S: "https://fonts.gstatic.com/s/googlesans/v36/4UaGrENHsxJlGDuGo1OIlL3Owps.ttf"}}, FontFamily: "Google Sans", FontStyle: "normal", FontWeight: pr.IntString{String: "", Int: 400}},
 		{Src: []pr.TaggedString{{Tag: pr.External, S: "https://fonts.gstatic.com/s/googlesans/v36/4UabrENHsxJlGDuGo1OIlLU94YtzCwM.ttf"}}, FontFamily: "Google Sans", FontStyle: "normal", FontWeight: pr.IntString{String: "", Int: 500}},
@@ -536,19 +510,6 @@ func TestCanBreakText(t *testing.T) {
 	}
 }
 
-func wrapPango(fc *FontConfigurationPango, text string, style *TextStyle, maxWidth pr.MaybeFloat) FirstLine {
-	layout := createLayout(text, style, fc, maxWidth)
-	firstLine, resumeIndex := layout.GetFirstLine()
-	// fmt.Println("Pango ->")
-	// for run := firstLine.Runs; run != nil; run = run.Next {
-	// 	fmt.Println(run.Data.Item.Analysis.Font.FaceID())
-	// 	for _, glyph := range run.Data.Glyphs.Glyphs {
-	// 		fmt.Println(glyph.Glyph.GID(), glyph.Geometry.Width)
-	// 	}
-	// }
-	return firstLineMetrics(firstLine, []rune(text), layout, resumeIndex, style.spaceCollapse(), style, false, "")
-}
-
 func assertApprox(t *testing.T, got, exp pr.Float, context string) {
 	t.Helper()
 	if !(pr.Abs(got-exp) < exp/200) { // 0.5% of tolerance
@@ -558,28 +519,9 @@ func assertApprox(t *testing.T, got, exp pr.Float, context string) {
 
 func BenchmarkWrap(b *testing.B) {
 	fcG := NewFontConfigurationGotext(fontmapGotext)
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
 	const text = "Une superbe phrase en français ! And also some english and שלום أهلا שלום أه"
 	text_ := []rune(text)
 	b.ResetTimer()
-
-	b.Run("pango", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
-			for _, family := range []string{"Nimbus Sans", "Nimbus Roman", "DejaVu Sans", "Liberation Mono", "Arimo"} {
-				for _, w := range []uint16{400, 700} { // weights
-					for _, s := range []pr.Fl{12, 13, 16, 18, 32, 33} { // sizes
-						style := &TextStyle{FontDescription: FontDescription{
-							Family:  []string{family},
-							Weight:  w,
-							Stretch: FStr_Normal,
-							Size:    s * 100,
-						}}
-						_ = wrapPango(fcPango, text, style, nil)
-					}
-				}
-			}
-		}
-	})
 
 	b.Run("Gotext", func(b *testing.B) {
 		for i := 0; i < b.N; i++ {
@@ -601,7 +543,7 @@ func BenchmarkWrap(b *testing.B) {
 }
 
 func TestSplit(t *testing.T) {
-	ref := loadPangoReference(t)
+	ref := loadReferenceValues(t)
 	gotext := textContextGotext()
 	style := pr.InitialValues.Copy()
 	style.SetLang(pr.TaggedString{S: "fr"})
@@ -629,18 +571,9 @@ func BenchmarkSplitFirstLine(b *testing.B) {
 	newStyle := pr.InitialValues.Copy()
 	newStyle.SetFontFamily(monoFonts)
 	newStyle.UpdateWith(pr.Properties{pr.PFontFamily: sansFonts, pr.PFontSize: pr.FToV(19)})
-	cPango := textContextPango()
 	cGotext := textContextGotext()
 
-	text := []rune("Une superbe phrase en français ! And also some english and שלום أهلا שלום أه")
-
-	b.Run("pango", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
-			for maxWidth := pr.Float(60); maxWidth < 100; maxWidth += 10 {
-				_ = SplitFirstLine(text, newStyle, cPango, maxWidth, false, true)
-			}
-		}
-	})
+	text := []rune("Une superbe phrase en français ! And also some english and שלום أהلا שלום أه")
 
 	b.Run("go-text", func(b *testing.B) {
 		for i := 0; i < b.N; i++ {
@@ -676,7 +609,7 @@ func TestLetterAndWordSpacing(t *testing.T) {
 }
 
 func TestWordBoundaries(t *testing.T) {
-	ref := loadPangoReference(t)
+	ref := loadReferenceValues(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
 
 	for _, exp := range ref.WordBoundaries {
@@ -687,7 +620,7 @@ func TestWordBoundaries(t *testing.T) {
 }
 
 func TestResolveFace(t *testing.T) {
-	ref := loadPangoReference(t)
+	ref := loadReferenceValues(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
 	style := &TextStyle{FontDescription: FontDescription{
 		Family:  []string{"Nimbus Sans"},
@@ -722,58 +655,6 @@ type faceRun struct {
 	face           string // resolved family
 }
 
-func resolveFacePango(fc *FontConfigurationPango, text string, style *TextStyle) (out []faceRun) {
-	fixExp := func(s string) string {
-		switch style.Weight {
-		case 700:
-			// pango does not find some bold fonts
-			switch [2]string{text, s} {
-			case [...]string{"আমি কাঁচ খেতে পারি, তাতে আমার কোনো ক্ষতি হয় না।", "Lohit Bengali"}:
-				return "Mukti"
-			case [...]string{"नहीं नजर किसी की बुरी नहीं किसी का मुँह काला जो करे सो उपर वाला", "Lohit Devanagari"}:
-				return "Annapurna SIL"
-			case [...]string{"मी काच खाऊ शकतो, मला ते दुखत नाही.", "Lohit Devanagari"}:
-				return "Annapurna SIL"
-			case [...]string{"काचं शक्नोम्यत्तुम् । नोपहिनस्ति माम् ॥", "Lohit Devanagari"}:
-				return "Annapurna SIL"
-			case [...]string{"ನಾನು ಗಾಜನ್ನು ತಿನ್ನಬಲ್ಲೆ ಮತ್ತು ಅದರಿಂದ ನನಗೆ ನೋವಾಗುವುದಿಲ್ಲ.", "Lohit Kannada"}:
-				return "FreeSerif"
-			case [...]string{"ਮੈਂ ਗਲਾਸ ਖਾ ਸਕਦਾ ਹਾਂ ਅਤੇ ਇਸ ਨਾਲ ਮੈਨੂੰ ਕੋਈ ਤਕਲੀਫ ਨਹੀਂ.", "Lohit Gurmukhi"}:
-				return "FreeSerif"
-			case [...]string{"நான் கண்ணாடி சாப்பிடுவேன், அதனால் எனக்கு ஒரு கேடும் வராது.", "Lohit Tamil"}:
-				return "FreeSerif"
-			case [...]string{"വേദനയില്ലാതെ കുപ്പിചില്ലു് എനിയ്ക്കു് കഴിയ്ക്കാം.", "Meera"}:
-				return "Manjari"
-			case [...]string{"ମୁଁ କାଚ ଖାଇପାରେ ଏବଂ ତାହା ମୋର କ୍ଷତି କରିନଥାଏ।.", "Lohit Odia"}:
-				return "Noto Sans Oriya"
-			case [...]string{"నేను గాజు తినగలను అయినా నాకు యేమీ కాదు.", "Lohit Telugu"}:
-				return "Noto Sans Telugu"
-			default:
-				return s
-			}
-		default:
-			switch [2]string{text, s} {
-			case [...]string{"ဘာသာပြန်နှင့် စာပေပြုစုရေး ကော်မရှင်", "Padauk"}:
-				return "Noto Sans Myanmar"
-			case [...]string{"હું કાચ ખાઇ શકુ છુ અને તેનાથી મને દર્દ નથી થતુ.", "padmaa"}: // font weight issue
-				return "Lohit Gujarati"
-			default:
-				return s
-			}
-		}
-	}
-
-	lineP := wrapPango(fc, text, style, nil)
-	line, _ := lineP.Layout.(*TextLayoutPango).GetFirstLine()
-	for run := line.Runs; run != nil; run = run.Next {
-		out = append(out, faceRun{
-			run.Data.Item.Offset, run.Data.Item.Length,
-			fixExp(run.Data.Item.Analysis.Font.Describe(true).FamilyName),
-		})
-	}
-	return out
-}
-
 func resolveFaceGotext(fc *FontConfigurationGotext, text string, style *TextStyle) (out []faceRun) {
 	lineG := fc.wrap([]rune(text), style, pr.Inf)
 	line := lineG.Layout.(*TextLayoutGotext).Line
@@ -787,7 +668,7 @@ func resolveFaceGotext(fc *FontConfigurationGotext, text string, style *TextStyl
 }
 
 func TestBaseline(t *testing.T) {
-	ref := loadPangoReference(t)
+	ref := loadReferenceValues(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
 	addWeayprintFont(t, fcGotext)
 
@@ -797,7 +678,7 @@ func TestBaseline(t *testing.T) {
 }
 
 func TestSpaceHeight(t *testing.T) {
-	ref := loadPangoReference(t)
+	ref := loadReferenceValues(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
 	addWeayprintFont(t, fcGotext)
 
@@ -815,7 +696,7 @@ func TestSpaceHeight(t *testing.T) {
 }
 
 func TestForcedLineBreak(t *testing.T) {
-	ref := loadPangoReference(t)
+	ref := loadReferenceValues(t)
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
 	addWeayprintFont(t, fcGotext)
 
@@ -916,13 +797,11 @@ func TestDebug(t *testing.T) {
 
 	// style.LetterSpacing = 10
 	// style.WordSpacing = 2
-	// lineP = wrapPango(fcPango, text, style, nil)
 	// lineG = fcGotext.wrap([]rune(text), style, pr.Inf)
-	// fmt.Printf("%s :\n%v\n%v\n\n", text, lineP.Width, lineG.Width)
+	// fmt.Printf("%s :\n%v\n\n", text, lineG.Width)
 
 	// style.LetterSpacing = 10
 	// style.WordSpacing = 4
-	// lineP = wrapPango(fcPango, text, style, nil)
 	// lineG = fcGotext.wrap([]rune(text), style, pr.Inf)
-	// fmt.Printf("%s :\n%v\n%v\n\n", text, lineP.Width, lineG.Width)
+	// fmt.Printf("%s :\n%v\n\n", text, lineG.Width)
 }

@@ -309,7 +309,7 @@ func getFontFeatures(style pr.StyleAccessor) []Feature {
 
 	features := featureSet{}
 
-	// Step 1: getting the default, we rely on Pango for this
+	// Step 1: getting the default values from the CSS properties
 	// Step 2: @font-face font-variant, done in fonts.addFontFace
 	// Step 3: @font-face font-feature-settings, done in fonts.addFontFace
 
@@ -375,7 +375,7 @@ func getFontFeatures(style pr.StyleAccessor) []Feature {
 		}
 	}
 
-	// Step 5: incompatible non-OpenType features, already handled by Pango
+	// Step 5: incompatible non-OpenType features (ignored by the shaper)
 
 	// Step 6: font-feature-settings
 	features.merge(style.GetFontFeatureSettings())

@@ -7,26 +7,10 @@ import (
 	"math"
 	"strconv"
 	"strings"
-
-	"golang.org/x/text/encoding"
-	"golang.org/x/text/encoding/charmap"
-	"golang.org/x/text/encoding/unicode"
 )
 
 // Copyright 2008 - Wilbert Berendsen <info@wilbertberendsen.nl>
 // Copyright 2012-2013 - Guillaume Ayoub <guillaume.ayoub@kozea.fr>
-
-var encodings = map[string]encoding.Encoding{
-	"utf-8":            unicode.UTF8,
-	"cp1251":           charmap.Windows1251,
-	"microsoft-cp1251": charmap.Windows1251,
-	"iso8859-1":        charmap.ISO8859_1,
-	"iso8859-2":        charmap.ISO8859_2,
-	"iso8859-5":        charmap.ISO8859_5,
-	"iso8859-7":        charmap.ISO8859_7,
-	"iso8859-13":       charmap.ISO8859_13,
-	"iso8859-15":       charmap.ISO8859_15,
-}
 
 func parseHyphDic(datas fs.FS, filename string) (out hyphDicReference, err error) {
 	b, err := fs.ReadFile(datas, filename)

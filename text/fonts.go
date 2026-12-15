@@ -16,7 +16,7 @@ type FontOrigin = fontscan.Location
 // available fonts on the system.
 // It is used for text layout at various steps of the rendering process.
 //
-// It is implemented by and totaly tighted to text engines, either pango or go-text.
+// It is implemented by the go-text typesetting engine.
 type FontConfiguration interface {
 	// FontContent returns the content of the given font, which may be needed
 	// in the final output.
@@ -41,10 +41,4 @@ type FontConfiguration interface {
 
 	splitFirstLine(hyphenCache map[HyphenDictKey]hyphen.Hyphener, text []rune, style *TextStyle,
 		maxWidth pr.MaybeFloat, minimum, isLineStart bool) FirstLine
-
-	// compute the unicode propery of the given runes,
-	// returning a slice of length L + 1
-	// the returned slice is readonly, and valid only until the
-	// next call to runeProps
-	// runeProps([]rune) []runeProp
 }

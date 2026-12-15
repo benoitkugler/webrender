@@ -574,18 +574,11 @@ func TestWhitespace(t *testing.T) {
 	page := renderOnePage(t, input)
 	linebox := unpack1(unpack1(unpack1(unpack1(page))))
 	layout := unpack1(linebox).(*bo.TextBox).TextLayout
-	switch layout := layout.(type) {
-	case *text.TextLayoutGotext:
-		run1, _ := layout.Line[0], layout.Line[1]
-		g := run1.Glyphs[0]
-		tu.AssertEqualG(t, g.GlyphID, 1)
-		tu.AssertEqualG(t, g.Advance, fixed.I(1))
-	case *text.TextLayoutPango:
-		run := layout.Layout.GetLine(0).Runs.Data
-		g := run.Glyphs.Glyphs[0]
-		tu.AssertEqualG(t, g.Glyph, 1)
-		tu.AssertEqualG(t, g.Geometry.Width, 1024)
-	}
+	gotextLayout := layout.(*text.TextLayoutGotext)
+	run1 := gotextLayout.Line[0]
+	g := run1.Glyphs[0]
+	tu.AssertEqualG(t, g.GlyphID, 1)
+	tu.AssertEqualG(t, g.Advance, fixed.I(1))
 }
 
 func TestDebug(t *testing.T) {

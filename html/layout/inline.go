@@ -825,7 +825,7 @@ func splitInlineBox(context *layoutContext, box_ Box, positionX, maxX, bottomSpa
 	}
 
 	// In some cases (shrink-to-fit result being the preferred width)
-	// maxX is coming from Pango itself,
+	// maxX is coming from the text engine itself,
 	// but floating point errors have accumulated:
 	//   width2 = (width + X) - X   // in some cases, width2 < width
 	// Increase the value a bit to compensate and not introduce
@@ -1199,7 +1199,7 @@ func splitTextBox(context *layoutContext, box *bo.TextBox, availableWidth pr.May
 		// "The height of the content area should be based on the font,
 		//  but this specification does not specify how."
 		// https://www.w3.org/TR/CSS21/visudet.html#inline-non-replaced
-		// We trust Pango and use the height of the LayoutLine.
+		// We use the height of the first line layout.
 		box.Height = height
 		// "only the "line-height" is used when calculating the height
 		//  of the line box."

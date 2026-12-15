@@ -4,19 +4,20 @@ import (
 	"os"
 	"testing"
 
-	"github.com/benoitkugler/textlayout/fonts/truetype"
 	tu "github.com/benoitkugler/webrender/utils/testutils"
+	"github.com/go-text/typesetting/font"
+	"github.com/go-text/typesetting/font/opentype"
 )
 
 func TestLoadFont(t *testing.T) {
 	f, err := os.Open("../../resources_test/weasyprint.otf")
 	tu.AssertNoErr(t, err)
 
-	font, err := truetype.Parse(f)
+	font, err := font.ParseTTF(f)
 	tu.AssertNoErr(t, err)
 
-	gsub := font.LayoutTables().GSUB
-	_, ok := gsub.FindFeatureIndex(truetype.MustNewTag("liga"))
+	gsub := font.GSUB
+	_, ok := gsub.FindFeatureIndex(opentype.MustNewTag("liga"))
 	tu.Assert(t, ok)
 }
 

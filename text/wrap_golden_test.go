@@ -1,32 +1,19 @@
 package text
 
 import (
-	"encoding/json"
-	"flag"
 	"fmt"
-	"os"
-	"path/filepath"
 	"runtime"
 	"testing"
 
 	pr "github.com/benoitkugler/webrender/css/properties"
-	tu "github.com/benoitkugler/webrender/utils/testutils"
 )
 
-// Golden wrap results, recorded from Pango before its removal.
+// Golden wrap results, recorded from the former Pango engine.
 //
 // The file is intentionally normalized: texts and families appear only once,
 // cases refer to them by index, and each result is the tuple
 // [Length, ResumeAt, Width, Height, Baseline] (in the same order as MaxWidths).
 const wrapGoldenFile = "wrap_results_linux.json"
-
-var updateWrapGolden = flag.Bool("update-wrap-golden", false, "regenerate the Pango wrap golden file")
-
-var (
-	goldenFamilies  = []string{"Nimbus Sans", "Nimbus Roman", "DejaVu Sans", "Liberation Mono", "Arimo"}
-	goldenSizes     = []pr.Fl{12, 13, 16, 18, 32, 33}
-	goldenMaxWidths = []pr.Float{-1, 10, 50, 101, 201, 1000} // -1 means no constraint
-)
 
 // Samples whose Pango result is not a valid reference. All of them are
 // covered by dedicated tests below.
@@ -38,16 +25,6 @@ const (
 	jePuisSample = "Je puis mangier del voirre. Ne me nuit."
 	siñaSample   = "Siña yo' chumocho krestat, ti ha na'lalamen yo'."
 )
-
-func isWrapGoldenException(text string) bool {
-	switch text {
-	// Handled by dedicated tests below.
-	case khmerSample, laoSample, gothicSample,
-		miSaveSample, jePuisSample, siñaSample:
-		return true
-	}
-	return false
-}
 
 type goldenWrap struct {
 	Weight    uint16
@@ -68,13 +45,6 @@ type goldenLayout struct {
 	Results [][5]float64 // Length, ResumeAt, Width, Height, Baseline; index i ↔ MaxWidths[i]
 }
 
-func newGoldenResult(line FirstLine) [5]float64 {
-	return [5]float64{
-		float64(line.Length), float64(line.ResumeAt),
-		float64(line.Width), float64(line.Height), float64(line.Baseline),
-	}
-}
-
 func wrapGoldenStyle(family string, weight uint16, size pr.Fl) *TextStyle {
 	return &TextStyle{
 		WhiteSpace: pr.Normal,
@@ -93,58 +63,6 @@ func goldenMaxWidth(v pr.Float) pr.Float {
 		return pr.Inf
 	}
 	return pr.Float(v)
-}
-
-// TestGenerateGoldenWrap records the Pango reference results.
-// Run with `go test ./text -run '^TestGenerateGoldenWrap$' -update-wrap-golden`
-// while the Pango engine is still available.
-func TestGenerateGoldenWrap(t *testing.T) {
-	if !*updateWrapGolden {
-		t.Skip("dev only: pass -update-wrap-golden to regenerate")
-	}
-
-	fcPango := &FontConfigurationPango{fontmap: fontmapPango}
-	const weight = uint16(400)
-
-	out := goldenWrap{
-		Weight:    weight,
-		MaxWidths: goldenMaxWidths,
-		Texts:     nil,
-		Families:  goldenFamilies,
-	}
-	for _, text := range textSamples {
-		if isWrapGoldenException(text) {
-			continue
-		}
-		entry := goldenTextEntry{Text: len(out.Texts)}
-		out.Texts = append(out.Texts, text)
-
-		for fi, family := range goldenFamilies {
-			for _, size := range goldenSizes {
-				style := wrapGoldenStyle(family, weight, size)
-				layout := goldenLayout{Family: fi, Size: size}
-				for _, maxWidth := range goldenMaxWidths {
-					var ref FirstLine
-					if maxWidth < 0 {
-						ref = wrapPango(fcPango, text, style, nil)
-					} else {
-						ref = wrapPango(fcPango, text, style, maxWidth)
-					}
-					layout.Results = append(layout.Results, newGoldenResult(ref))
-				}
-				entry.Layouts = append(entry.Layouts, layout)
-			}
-		}
-		out.Entries = append(out.Entries, entry)
-	}
-
-	f, err := os.Create(filepath.Join("testdata", wrapGoldenFile))
-	tu.AssertNoErr(t, err)
-	defer f.Close()
-
-	enc := json.NewEncoder(f)
-	enc.SetIndent(" ", "")
-	tu.AssertNoErr(t, enc.Encode(out))
 }
 
 func TestWrap(t *testing.T) {

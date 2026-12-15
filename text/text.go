@@ -260,21 +260,3 @@ func TrimPrefix(s []rune, r rune) []rune {
 	}
 	return s
 }
-
-// returns len(attrs) if not found
-func getNextBreakPoint(attrs []runeProp) int {
-	for i, attr := range attrs {
-		if attr&isLineBreak != 0 {
-			return i
-		}
-	}
-	return len(attrs)
-}
-
-func getNextBreakPointFromText(fc *FontConfigurationPango, text []rune) int {
-	if len(text) < 2 {
-		return -1
-	}
-	props := fc.runeProps(text)
-	return getNextBreakPoint(props[1:len(text)])
-}

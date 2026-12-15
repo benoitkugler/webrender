@@ -87,7 +87,7 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 		} else {
 			ellipsis = []rune(blockEllipsis.S)
 		}
-		// Remove last word if hyphenated, as in the Pango drawer.
+		// Remove last word if hyphenated.
 		if hyph := []rune(style.HyphenateCharacter); len(hyph) != 0 && text.HasSuffixRunes(textRunes, hyph) {
 			if end := fts.GetLastWordEnd(textRunes[:len(textRunes)-len(hyph)]); end > 0 {
 				textRunes = textRunes[:end]
@@ -104,7 +104,7 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 			lastWordEnd := fts.GetLastWordEnd(textRunes[:len(textRunes)-len(ellipsis)])
 			if lastWordEnd <= 0 {
 				// No previous word to drop (single word): keep the
-				// current line, as the Pango drawer does.
+				// current line.
 				break
 			}
 			textRunes = slices.Concat(textRunes[:lastWordEnd], ellipsis)
@@ -182,7 +182,7 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 						outFont.Bbox[3] = int(y2 * 1000 / fontSize)
 					}
 					outFont.Extents[outGlyph.Glyph] = backend.GlyphExtents{
-						// advance width, not ink width, as in the Pango drawer
+						// advance width, not ink width
 						Width:  int(face.HorizontalAdvance(glyph) * 1000 / float32(face.Upem())),
 						Y:      int(extents.YBearing / 1024 * 1000),
 						Height: int(extents.Height / 1024 * 1000),

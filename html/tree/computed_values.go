@@ -961,8 +961,7 @@ func transforms(computer *ComputedStyle, _ pr.KnownProp, _value pr.CssProperty) 
 // Compute the “vertical-align“ property.
 func verticalAlign(computer *ComputedStyle, _ pr.KnownProp, _value pr.CssProperty) pr.CssProperty {
 	value := _value.(pr.TaggedDim)
-	// Use +/- half an em for super and sub, same as Pango.
-	// (See the SUPERSUBRISE constant in pango-markup.c)
+	// Use +/- half an em for super and sub.
 	var out pr.TaggedDim
 	switch value.Tag {
 	case pr.Baseline, pr.Middle, pr.TextTop, pr.TextBottom, pr.Top, pr.Bottom:

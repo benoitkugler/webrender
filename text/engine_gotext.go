@@ -659,7 +659,7 @@ func (fc *FontConfigurationGotext) LineWrap(text []rune, style *TextStyle, runs 
 	spaceCollapse := style.spaceCollapse()
 	config := shaping.WrapConfig{
 		Direction:                     dir,           // overall direction of the text
-		BreakPolicy:                   shaping.Never, // mimic the default pango behavior
+		BreakPolicy:                   shaping.Never, // break only at allowed opportunities
 		DisableTrailingWhitespaceTrim: !spaceCollapse,
 	}
 	if allowWordBreak {

@@ -394,10 +394,4 @@ func BenchmarkDraw(b *testing.B) {
 		}
 	})
 
-	// b.Run("pango", func(b *testing.B) {
-	// 	b.ResetTimer()
-	// 	for i := 0; i < b.N; i++ {
-	// 		_ = Render(doc, nil, true, fc)
-	// 	}
-	// })
 }
