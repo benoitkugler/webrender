@@ -87,26 +87,24 @@ func (ctx Context) createFirstLineGotext(layout *text.TextLayoutGotext,
 		} else {
 			ellipsis = []rune(blockEllipsis.S)
 		}
+		// Remove last word if hyphenated, as in the Pango drawer.
+		if hyph := []rune(style.HyphenateCharacter); len(hyph) != 0 && text.HasSuffixRunes(textRunes, hyph) {
+			if end := fts.GetLastWordEnd(textRunes[:len(textRunes)-len(hyph)]); end > 0 {
+				textRunes = textRunes[:end]
+			}
+		}
 		textRunes = slices.Concat(textRunes, ellipsis)
 		line := fts.WrapWordBreak(textRunes, style, layout.MaxWidth, true)
 		visualLine = line.Layout.(*text.TextLayoutGotext).Line
 		index = line.ResumeAt
-		// Remove last word if hyphenated
-		// TODO
-		// newText := layout.Text()
-		// if hyph := style.HyphenateCharacter; strings.HasSuffix(string(newText), hyph) {
-		// 	lastWordEnd := fts.GetLastWordEnd(newText[:len(newText)-len([]rune(hyph))])
-		// 	if lastWordEnd != -1 && lastWordEnd != 0 {
-		// 		newText = newText[:lastWordEnd]
-		// 	}
-		// }
-		// layout.SetText(string(newText) + ellipsis)
 	}
 
 	if blockEllipsis.Tag != pr.None {
 		for index != 0 && index != -1 {
 			lastWordEnd := fts.GetLastWordEnd(textRunes[:len(textRunes)-len(ellipsis)])
-			if lastWordEnd == -1 {
+			if lastWordEnd <= 0 {
+				// No previous word to drop (single word): keep the
+				// current line, as the Pango drawer does.
 				break
 			}
 			textRunes = slices.Concat(textRunes[:lastWordEnd], ellipsis)

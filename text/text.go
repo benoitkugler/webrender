@@ -2,6 +2,7 @@ package text
 
 import (
 	"math"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -239,6 +240,11 @@ func HasPrefix(s []rune, r rune) bool {
 
 func HasSuffix(s []rune, r rune) bool {
 	return len(s) != 0 && s[len(s)-1] == r
+}
+
+// HasSuffixRunes reports whether s ends with the suffix runes.
+func HasSuffixRunes(s, suffix []rune) bool {
+	return len(s) >= len(suffix) && slices.Equal(s[len(s)-len(suffix):], suffix)
 }
 
 func TrimSuffix(s []rune, r rune) []rune {

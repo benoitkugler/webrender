@@ -207,6 +207,87 @@ func TestGlyphWidths(t *testing.T) {
 	}
 }
 
+// drawAllTexts renders input and returns the drawn texts, in order.
+func drawAllTexts(t *testing.T, input string) (out []string) {
+	t.Helper()
+	doc, err := tree.NewHTML(utils.InputString(input), baseUrl, nil, "")
+	tu.AssertNoErr(t, err)
+	doc.UAStyleSheet = fonts.UAStylesheet(baseUrl)
+	finalDoc := Render(doc, nil, false, fc)
+	var rec recordingDrawer
+	finalDoc.Write(&rec, 1, nil)
+	for _, batch := range rec.texts {
+		for _, td := range batch {
+			out = append(out, string(td.Text))
+		}
+	}
+	return out
+}
+
+func TestBlockEllipsisHyphenation(t *testing.T) {
+	// With line-clamp, a last line that was hyphenated during layout must
+	// have its trailing hyphenated fragment removed before the ellipsis is
+	// appended, unless it is the only word (mirrors the former Pango drawer).
+	for _, test := range []struct {
+		name  string
+		input string
+		want  []string
+	}{
+		{
+			name: "hyphenated fragment removed",
+			input: `
+			<style>@font-face {src: url(weasyprint.otf); font-family: weasyprint}</style>
+			<html style="width: 5em; font-family: weasyprint" lang="fr">
+			<body style="hyphens: auto; hyphenate-character: '!'; line-clamp: 1">mmmmm hyphénation</body>`,
+			want: []string{"mmmmm…"},
+		},
+		{
+			name: "single hyphenated word kept",
+			input: `
+			<style>@font-face {src: url(weasyprint.otf); font-family: weasyprint}</style>
+			<html style="width: 5em; font-family: weasyprint" lang="fr">
+			<body style="hyphens: manual; hyphenate-character: '!'; line-clamp: 1">hyphé&shy;ation hyphénation</body>`,
+			want: []string{"hyphé­!…"},
+		},
+		{
+			name: "no hyphenation",
+			input: `
+			<style>@font-face {src: url(weasyprint.otf); font-family: weasyprint}</style>
+			<html style="width: 5em; font-family: weasyprint">
+			<body style="line-clamp: 1">aaa bbb ccc ddd eee fff ggg</body>`,
+			want: []string{"aaa…"},
+		},
+		{
+			name: "empty hyphenate-character",
+			input: `
+			<style>@font-face {src: url(weasyprint.otf); font-family: weasyprint}</style>
+			<html style="width: 5em; font-family: weasyprint" lang="fr">
+			<body style="hyphens: auto; hyphenate-character: ''; line-clamp: 1">hyphénation hyphénation</body>`,
+			want: []string{"hyphé…"},
+		},
+		{
+			name: "multi-rune hyphenate-character",
+			input: `
+			<style>@font-face {src: url(weasyprint.otf); font-family: weasyprint}</style>
+			<html style="width: 5em; font-family: weasyprint" lang="fr">
+			<body style="hyphens: auto; hyphenate-character: 'ù ù'; line-clamp: 1">hyphénation hyphénation</body>`,
+			want: []string{"hyù…"},
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			got := drawAllTexts(t, test.input)
+			if len(got) != len(test.want) {
+				t.Fatalf("expected %v, got %v", test.want, got)
+			}
+			for i := range got {
+				if got[i] != test.want[i] {
+					t.Errorf("text %d: expected %q, got %q", i, test.want[i], got[i])
+				}
+			}
+		})
+	}
+}
+
 func TestDebug(t *testing.T) {
 	// t.Skip("dev only test")
 

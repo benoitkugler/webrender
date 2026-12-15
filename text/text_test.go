@@ -861,6 +861,26 @@ func TestSplitRTL(t *testing.T) {
 	tu.Assert(t, runG0.Direction == di.DirectionRTL && runG1.Direction == di.DirectionLTR)
 }
 
+func TestHasSuffixRunes(t *testing.T) {
+	for _, test := range []struct {
+		s, suffix []rune
+		want      bool
+	}{
+		{[]rune("abc"), []rune("bc"), true},
+		{[]rune("abc"), []rune("ac"), false},
+		{[]rune("abc"), []rune(""), true},
+		{[]rune(""), []rune(""), true},
+		{[]rune(""), []rune("a"), false},
+		{[]rune("a"), []rune("ba"), false},
+		{[]rune("hyù ù"), []rune("ù ù"), true},
+		{[]rune("hyù ù"), []rune("ù"), true},
+	} {
+		if got := HasSuffixRunes(test.s, test.suffix); got != test.want {
+			t.Errorf("HasSuffixRunes(%q, %q) = %v, want %v", string(test.s), string(test.suffix), got, test.want)
+		}
+	}
+}
+
 func TestSegmentRTL(t *testing.T) {
 	fcGotext := NewFontConfigurationGotext(fontmapGotext)
 	addWeayprintFont(t, fcGotext)
