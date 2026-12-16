@@ -1729,6 +1729,7 @@ func ProcessWhitespace(box Box, followingCollapsibleSpace bool) bool {
 		} else {
 			followingCollapsibleSpace = false
 		}
+		box_.TrailingCollapsibleSpace = followingCollapsibleSpace
 		box_.Text = []rune(text)
 	} else {
 		for _, child := range box.Box().Children {

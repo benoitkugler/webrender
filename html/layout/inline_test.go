@@ -308,7 +308,6 @@ func TestBreakingLineboxRegression5(t *testing.T) {
 }
 
 func TestBreakingLineboxRegression6(t *testing.T) {
-	t.Skip("WeasyPrint whitespace handling")
 	defer tu.CaptureLogs().AssertNoLogs(t)
 
 	// Regression test for https://github.com/Kozea/WeasyPrint/issues/586
@@ -391,8 +390,6 @@ func TestBreakingLineboxRegression8(t *testing.T) {
 // }
 
 func TestBreakingLineboxRegression10(t *testing.T) {
-	t.Skip("WeasyPrint whitespace handling")
-
 	defer tu.CaptureLogs().AssertNoLogs(t)
 
 	// Regression test for https://github.com/Kozea/WeasyPrint/issues/923

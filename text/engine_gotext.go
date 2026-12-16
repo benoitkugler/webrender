@@ -870,6 +870,13 @@ func (fc *FontConfigurationGotext) splitFirstLine(hyphenCache map[HyphenDictKey]
 		var newFirstLineText []rune
 		for _, firstWordPart := range dictionaryIterations {
 			newFirstLineText = slices.Concat(firstLineText, []rune(firstWordPart))
+			if len(newFirstLineText) >= len(text) {
+				// The candidate consumes the whole text: there is no following
+				// line to hyphenate into, so the hyphenate-character must not
+				// be appended. Leave the Step-1 layout as-is.
+				continue
+			}
+
 			hyphenatedFirstLineText = append(newFirstLineText, hyphenateCharacter...)
 			newFirstLine := fc.wrap(hyphenatedFirstLineText, style, maxWidthV)
 			newSpace := maxWidthV - newFirstLine.Width
@@ -881,7 +888,7 @@ func (fc *FontConfigurationGotext) splitFirstLine(hyphenCache map[HyphenDictKey]
 			}
 		}
 
-		if !hyphenated && len(firstLineText) == 0 {
+		if !hyphenated && len(firstLineText) == 0 && len(newFirstLineText) < len(text) {
 			// Recreate the layout with no maxWidth to be sure that
 			// we don't break before or inside the hyphenate character
 			hyphenated = true
@@ -893,7 +900,7 @@ func (fc *FontConfigurationGotext) splitFirstLine(hyphenCache map[HyphenDictKey]
 		}
 	}
 
-	if !hyphenated && hasSuffix(firstLineText, softHyphen) {
+	if !hyphenated && hasSuffix(firstLineText, softHyphen) && len(firstLineText) < len(text) {
 		// Recreate the layout with no maxWidth to be sure that
 		// we don't break inside the hyphenate-character string
 		hyphenated = true

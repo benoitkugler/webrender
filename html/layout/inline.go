@@ -902,6 +902,9 @@ func splitInlineBox(context *layoutContext, box_ Box, positionX, maxX, bottomSpa
 
 		var canBreak pr.MaybeBool
 		if lastLetter == letterTrue {
+			// Trailing collapsible space: we can break here, the space
+			// will be removed at the end of the line.
+			canBreak = pr.True
 			lastLetter = ' '
 		} else if lastLetter == letterFalse {
 			lastLetter = ' ' // no-break space
