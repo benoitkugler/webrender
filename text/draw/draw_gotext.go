@@ -11,6 +11,7 @@ import (
 	"github.com/benoitkugler/webrender/text"
 	"github.com/benoitkugler/webrender/utils"
 	"github.com/go-text/typesetting/font"
+	"github.com/go-text/typesetting/font/opentype"
 	"golang.org/x/image/math/fixed"
 )
 
@@ -39,7 +40,7 @@ func (f *gotextFont) Description() backend.FontDescription {
 	}
 
 	out.IsOpentype = true
-	// out.IsOpentypeOpentype = face.Type == truetype.TypeOpenType // FIXME : requires recent go-text
+	out.IsOpentypeOpentype = f.face.Flavor == opentype.OpenType
 
 	return out
 }
