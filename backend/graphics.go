@@ -56,6 +56,10 @@ type RasterImage struct {
 	// ID is a unique identifier which permits caching
 	// image content when possible.
 	ID int
+
+	// Orientation is the EXIF orientation tag value (1-8).
+	// 0 means no orientation tag or unknown.
+	Orientation int
 }
 
 // Image groups all possible image format,
