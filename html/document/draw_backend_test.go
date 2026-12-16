@@ -4,6 +4,7 @@ import (
 	"github.com/benoitkugler/webrender/backend"
 	"github.com/benoitkugler/webrender/css/parser"
 	"github.com/benoitkugler/webrender/matrix"
+	"github.com/benoitkugler/webrender/text"
 	"github.com/benoitkugler/webrender/utils"
 )
 
@@ -122,7 +123,7 @@ func (dr *recordingDrawer) DrawText(text []backend.TextDrawing) {
 	dr.texts = append(dr.texts, text)
 }
 
-func (dr *recordingDrawer) AddFont(_ backend.Font, content []byte) *backend.FontChars {
+func (dr *recordingDrawer) AddFont(_ *text.Font, content []byte) *backend.FontChars {
 	chars := &backend.FontChars{Cmap: make(map[backend.GID][]rune), Extents: make(map[backend.GID]backend.GlyphExtents)}
 	dr.fonts = append(dr.fonts, recordedFont{content: content, chars: chars})
 	return chars

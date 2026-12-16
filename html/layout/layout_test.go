@@ -9,7 +9,6 @@ import (
 	bo "github.com/benoitkugler/webrender/html/boxes"
 	"github.com/benoitkugler/webrender/html/tree"
 	"github.com/benoitkugler/webrender/logger"
-	"github.com/benoitkugler/webrender/text"
 	"github.com/benoitkugler/webrender/utils"
 	tu "github.com/benoitkugler/webrender/utils/testutils"
 	"github.com/benoitkugler/webrender/utils/testutils/fonts"
@@ -574,7 +573,7 @@ func TestWhitespace(t *testing.T) {
 	page := renderOnePage(t, input)
 	linebox := unpack1(unpack1(unpack1(unpack1(page))))
 	layout := unpack1(linebox).(*bo.TextBox).TextLayout
-	gotextLayout := layout.(*text.TextLayoutGotext)
+	gotextLayout := layout
 	run1 := gotextLayout.Line[0]
 	g := run1.Glyphs[0]
 	tu.AssertEqualG(t, g.GlyphID, 1)

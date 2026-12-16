@@ -317,7 +317,7 @@ func TestDebug(t *testing.T) {
 		for _, runs := range text {
 			fmt.Println("runs position :", runs.Matrix())
 			for _, r := range runs.Runs {
-				fmt.Println("font", r.Font.Origin(), "glyphs", r.Glyphs)
+				fmt.Println("font", r.Font.Origin, "glyphs", r.Glyphs)
 			}
 		}
 	}
@@ -393,5 +393,4 @@ func BenchmarkDraw(b *testing.B) {
 			_ = Render(doc, nil, true, fcGotext)
 		}
 	})
-
 }

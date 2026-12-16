@@ -12,7 +12,6 @@ import (
 	"github.com/benoitkugler/webrender/backend"
 	"github.com/benoitkugler/webrender/matrix"
 	"github.com/benoitkugler/webrender/text"
-	draw "github.com/benoitkugler/webrender/text/draw"
 	"github.com/benoitkugler/webrender/utils"
 	"golang.org/x/net/html"
 )
@@ -46,7 +45,6 @@ type SVGImage struct {
 
 	// setup when calling Draw
 	textContext text.TextLayoutContext
-	fontCache   *draw.FontCache
 
 	definitions definitions
 
@@ -90,9 +88,6 @@ func (svg *SVGImage) Draw(dst backend.Canvas, width, height Fl, textContext text
 
 	dims.setupDiagonal()
 
-	if svg.fontCache == nil {
-		svg.fontCache = draw.NewCache()
-	}
 	svg.textContext = textContext
 	svg.drawNode(dst, svg.root, dims, true)
 }

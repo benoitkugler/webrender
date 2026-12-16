@@ -326,7 +326,7 @@ func length_(computer *ComputedStyle, value pr.TaggedDim, fontSize pr.Float, pix
 		if fontSize < 0 {
 			fontSize = computer.GetFontSize().Value
 		}
-		var fonts text.FontConfiguration
+		var fonts *text.FontConfigurationGotext
 		if computer.textContext != nil {
 			fonts = computer.textContext.Fonts()
 		}

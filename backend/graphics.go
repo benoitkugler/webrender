@@ -304,7 +304,7 @@ type Canvas interface {
 	// an object used to store associated metadata.
 	// This method will be called several times with the same `font` argument,
 	// so caching is advised.
-	AddFont(font Font, content []byte) *FontChars
+	AddFont(font *text.Font, content []byte) *FontChars
 
 	// DrawText draws the given text using the current fill color.
 	// The rendering may be altered by a previous `SetTextPaint` call.

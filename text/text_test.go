@@ -152,7 +152,7 @@ func assert(t *testing.T, b bool, msg string) {
 }
 
 type textContext struct {
-	fc   FontConfiguration
+	fc   *FontConfigurationGotext
 	dict map[HyphenDictKey]hyphen.Hyphener
 }
 
@@ -160,7 +160,7 @@ func textContextGotext() textContext {
 	return textContext{NewFontConfigurationGotext(fontmapGotext), make(map[HyphenDictKey]hyphen.Hyphener)}
 }
 
-func (tc textContext) Fonts() FontConfiguration                       { return tc.fc }
+func (tc textContext) Fonts() *FontConfigurationGotext                { return tc.fc }
 func (tc textContext) HyphenCache() map[HyphenDictKey]hyphen.Hyphener { return tc.dict }
 func (tc textContext) StrutLayoutsCache() map[StrutLayoutKey][2]pr.Float {
 	return make(map[StrutLayoutKey][2]pr.Float)
@@ -288,7 +288,7 @@ func TestHeightAndBaseline(t *testing.T) {
 	}
 }
 
-func addWeayprintFont(t *testing.T, fc FontConfiguration) {
+func addWeayprintFont(t *testing.T, fc *FontConfigurationGotext) {
 	url, err := utils.PathToURL("../resources_test/weasyprint.otf")
 	tu.AssertNoErr(t, err)
 	fc.AddFontFace(validation.FontFaceDescriptors{
@@ -312,7 +312,7 @@ func TestLayoutFirstLine(t *testing.T) {
 
 	ct := newContextWithWeasyFont(t)
 
-	fc := ct.Fonts().(*FontConfigurationGotext)
+	fc := ct.Fonts()
 	line := fc.wrap([]rune("a a "), ts, pr.Float(63))
 	if line.ResumeAt != -1 {
 		t.Fatalf("unexpected first line index: %d", line.ResumeAt)
@@ -629,7 +629,7 @@ func TestLetterAndWordSpacing(t *testing.T) {
 
 // countGlyphClusters returns the number of glyph clusters in the line.
 func countGlyphClusters(line FirstLine) (n int) {
-	gl := line.Layout.(*TextLayoutGotext)
+	gl := line.Layout
 	for _, run := range gl.Line {
 		for i := 0; i < len(run.Glyphs); {
 			n++
@@ -700,7 +700,7 @@ type faceRun struct {
 
 func resolveFaceGotext(fc *FontConfigurationGotext, text string, style *TextStyle) (out []faceRun) {
 	lineG := fc.wrap([]rune(text), style, pr.Inf)
-	line := lineG.Layout.(*TextLayoutGotext).Line
+	line := lineG.Layout.Line
 	for _, run := range line {
 		out = append(out, faceRun{
 			run.Runes.Offset, run.Runes.Count,
@@ -778,7 +778,7 @@ func TestSplitRTL(t *testing.T) {
 	gotext := fcGotext.wrap([]rune("abc "), style, pr.Inf)
 
 	tu.AssertEqual(t, gotext.FirstLineRTL, true)
-	runsGotext := gotext.Layout.(*TextLayoutGotext).Line
+	runsGotext := gotext.Layout.Line
 	runG0, runG1 := runsGotext[0], runsGotext[1]
 	tu.AssertEqual(t, len(runsGotext), 2)
 	tu.Assert(t, runG0.Runes.Count == 1 && runG1.Runes.Count == 3)
@@ -818,7 +818,7 @@ func TestSegmentRTL(t *testing.T) {
 	}}
 
 	gotext := fcGotext.wrap([]rune("\u200fabc"), style, pr.Inf)
-	runs := gotext.Layout.(*TextLayoutGotext).Line
+	runs := gotext.Layout.Line
 	tu.Assert(t, len(runs) == 2 && runs[0].Face == runs[1].Face) // dont change for "\u200f"
 	tu.AssertEqualG(t, gotext.Height, 10)
 }

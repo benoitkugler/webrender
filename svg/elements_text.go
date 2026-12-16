@@ -189,7 +189,7 @@ func (t *textSpan) draw(dst backend.Canvas, attrs *attributes, svg *SVGImage, di
 	var (
 		bbox   Rectangle
 		texts  []backend.TextDrawing
-		drawer = drawText.Context{Output: dst, Fonts: svg.textContext.Fonts(), FontCache: svg.fontCache}
+		drawer = drawText.Context{Output: dst, Fonts: svg.textContext.Fonts()}
 	)
 	for i, r := range chars {
 		hasX, hasY := i < len(xs), i < len(ys)

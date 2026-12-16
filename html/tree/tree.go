@@ -141,7 +141,7 @@ type CSS struct {
 // [checkMimeType] should default to false
 func newCSS(input utils.ContentInput, baseUrl string,
 	urlFetcher utils.UrlFetcher, checkMimeType bool,
-	mediaType string, fontConfig text.FontConfiguration, matcher *matcher,
+	mediaType string, fontConfig *text.FontConfigurationGotext, matcher *matcher,
 	pageRules *[]PageRule, counterStyle counters.CounterStyle,
 ) (CSS, error) {
 	logger.ProgressLogger.Printf("Step 2 - Fetching and parsing CSS - %s", input)
@@ -184,7 +184,7 @@ func NewCSSDefault(input utils.ContentInput) (CSS, error) {
 }
 
 // NewCSSDefault processes a CSS input.
-func NewCSSExt(input utils.ContentInput, baseURL string, fonts text.FontConfiguration) (CSS, error) {
+func NewCSSExt(input utils.ContentInput, baseURL string, fonts *text.FontConfigurationGotext) (CSS, error) {
 	return newCSS(input, baseURL, nil, false, "", fonts, nil, nil, nil)
 }
 

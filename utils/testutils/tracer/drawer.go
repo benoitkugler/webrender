@@ -9,6 +9,7 @@ import (
 	"github.com/benoitkugler/webrender/backend"
 	"github.com/benoitkugler/webrender/css/parser"
 	"github.com/benoitkugler/webrender/matrix"
+	"github.com/benoitkugler/webrender/text"
 	"github.com/benoitkugler/webrender/utils"
 )
 
@@ -182,12 +183,12 @@ func (dr Drawer) DrawText(text []backend.TextDrawing) {
 	for _, chunk := range text {
 		dr.println("DrawText :", chunk.Matrix(), "font size:", chunk.FontSize)
 		for _, run := range chunk.Runs {
-			dr.println("->", run.Font.Origin(), ":", run.Glyphs)
+			dr.println("->", run.Font.Origin, ":", run.Glyphs)
 		}
 	}
 }
 
-func (dr Drawer) AddFont(backend.Font, []byte) *backend.FontChars {
+func (dr Drawer) AddFont(*text.Font, []byte) *backend.FontChars {
 	dr.println("AddFont :")
 	return &backend.FontChars{Cmap: make(map[backend.GID][]rune), Extents: make(map[backend.GID]backend.GlyphExtents)}
 }

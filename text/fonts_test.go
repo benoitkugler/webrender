@@ -86,7 +86,7 @@ type metrics struct {
 	Height, Baseline pr.Fl
 }
 
-func newMetrics(fc FontConfiguration, desc FontDescription) metrics {
+func newMetrics(fc *FontConfigurationGotext, desc FontDescription) metrics {
 	style := &TextStyle{FontDescription: desc}
 	hx := fc.heightx(style)
 	w0 := fc.width0(style)
@@ -175,4 +175,25 @@ func BenchmarkMetrics(b *testing.B) {
 			}
 		}
 	})
+}
+
+func TestFontCacheIntern(t *testing.T) {
+	fc := NewFontConfigurationGotext(fontmapGotext)
+
+	style := pr.InitialValues.Copy()
+	style.SetFontFamily(pr.Strings{"weasyprint"})
+	style.SetFontSize(pr.FToV(16))
+	style.SetWhiteSpace(pr.Normal)
+	ts := NewTextStyle(style, false)
+
+	first := fc.WrapWordBreak([]rune("a"), ts, pr.Inf, false)
+	layout := first.Layout
+
+	f := layout.Line[0].Face
+	if got := fc.Intern(f, font.FontID{File: "font-file"}); got.Face != f {
+		t.Fatalf("expected cached font with face %v, got %v", f, got.Face)
+	}
+	if got := fc.Intern(f, font.FontID{File: "font-file"}); got.Face != f {
+		t.Fatalf("expected cached font with face %v, got %v", f, got.Face)
+	}
 }

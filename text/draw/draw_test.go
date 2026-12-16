@@ -10,7 +10,6 @@ import (
 	"github.com/benoitkugler/webrender/css/validation"
 	"github.com/benoitkugler/webrender/text"
 	"github.com/benoitkugler/webrender/utils"
-	"github.com/go-text/typesetting/font"
 	"github.com/go-text/typesetting/fontscan"
 )
 
@@ -23,7 +22,7 @@ func newFontCacheCanvas() backend.Canvas {
 	return &c
 }
 
-func (c *fontCacheCanvas) AddFont(f backend.Font, _ []byte) *backend.FontChars {
+func (c *fontCacheCanvas) AddFont(f *text.Font, _ []byte) *backend.FontChars {
 	return &backend.FontChars{Cmap: make(map[backend.GID][]rune), Extents: make(map[backend.GID]backend.GlyphExtents)}
 }
 
@@ -53,45 +52,24 @@ func newGotextLayout(fc *text.FontConfigurationGotext, content string, fontSize 
 	ts := text.NewTextStyle(style, false)
 
 	first := fc.WrapWordBreak([]rune(content), ts, pr.Inf, false)
-	if first.Layout == nil {
-		return nil
-	}
-	return first.Layout.(*text.TextLayoutGotext)
-}
-
-func TestFontCacheIntern(t *testing.T) {
-	fc := newFontConfigurationGotext(t)
-	layout := newGotextLayout(fc, "a", pr.Fl(16))
-
-	f := layout.Line[0].Face
-	cache := NewCache()
-	if got := cache.intern(f, font.FontID{File: "font-file"}); got.face != f {
-		t.Fatalf("expected cached font with face %v, got %v", f, got.face)
-	}
-	if got := cache.intern(f, font.FontID{File: "font-file"}); got.face != f {
-		t.Fatalf("expected cached font with face %v, got %v", f, got.face)
-	}
+	return first.Layout
 }
 
 func TestCreateFirstLineGotextReusesFont(t *testing.T) {
 	fc := newFontConfigurationGotext(t)
 	canvas := newFontCacheCanvas()
-	fontCache := NewCache()
 
-	var firstFont *gotextFont
+	var firstFont *text.Font
 
 	for _, size := range []pr.Fl{pr.Fl(16), pr.Fl(32)} {
 		layout := newGotextLayout(fc, "a", size)
-		ctx := Context{Output: canvas, Fonts: fc, FontCache: fontCache}
+		ctx := Context{Output: canvas, Fonts: fc}
 		textDrawing := ctx.CreateFirstLine(layout, "none", pr.TaggedString{Tag: pr.None}, 1, 0, 0, 0)
 		if len(textDrawing.Runs) == 0 {
 			t.Fatalf("no font run for size %v", size)
 		}
-		gotextFont, ok := textDrawing.Runs[0].Font.(*gotextFont)
-		if !ok {
-			t.Fatalf("unexpected font type %T", textDrawing.Runs[0].Font)
-		}
-		if gotextFont.face == nil {
+		gotextFont := textDrawing.Runs[0].Font
+		if gotextFont.Face == nil {
 			t.Fatalf("unexpected nil face for size %v", size)
 		}
 		if firstFont == nil {

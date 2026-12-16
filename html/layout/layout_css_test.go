@@ -30,7 +30,7 @@ type textContext struct {
 	struts map[text.StrutLayoutKey][2]pr.Float
 }
 
-func (tc textContext) Fonts() text.FontConfiguration                          { return fonts.FontConfig }
+func (tc textContext) Fonts() *text.FontConfigurationGotext                          { return fonts.FontConfig }
 func (tc textContext) HyphenCache() map[text.HyphenDictKey]hyphen.Hyphener    { return nil }
 func (tc textContext) StrutLayoutsCache() map[text.StrutLayoutKey][2]pr.Float { return tc.struts }
 

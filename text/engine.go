@@ -25,11 +25,6 @@ import (
 	"golang.org/x/image/math/fixed"
 )
 
-var (
-	_ FontConfiguration = (*FontConfigurationGotext)(nil)
-	_ EngineLayout      = (*TextLayoutGotext)(nil)
-)
-
 // FontConfigurationGotext is NOT safe for concurrent use
 type FontConfigurationGotext struct {
 	fm         *fontscan.FontMap
@@ -42,6 +37,12 @@ type FontConfigurationGotext struct {
 	fontsContent  map[string][]byte        // to be embedded in the target
 	fontsFeatures map[*font.Font][]Feature // as requested by @font-face
 
+	// fontCache caches the fonts used during a drawing operation.
+	// It is keyed on the upstream font face, and is not safe for
+	// concurrent use: reuse within a single rendering operation is
+	// supported, sharing a cache between concurrent operations is not.
+	fontCache map[*font.Font]*Font
+
 	textLayoutCache map[textKey]FirstLine
 }
 
@@ -50,6 +51,7 @@ func NewFontConfigurationGotext(fm *fontscan.FontMap) *FontConfigurationGotext {
 		fm:              fm,
 		fontsContent:    make(map[string][]byte),
 		fontsFeatures:   make(map[*font.Font][]Feature), // as loaded by loadOneFont
+		fontCache:       make(map[*font.Font]*Font),
 		textLayoutCache: make(map[textKey]FirstLine),
 	}
 	out.shaper.SetFontCacheSize(64)

@@ -12,7 +12,7 @@ import (
 )
 
 // FontConfig is loaded with [UAStylesheet]
-var FontConfig text.FontConfiguration
+var FontConfig *text.FontConfigurationGotext
 
 func init() {
 	fontmapGotext := fontscan.NewFontMap(log.Default())

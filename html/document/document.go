@@ -11,7 +11,6 @@ import (
 	"github.com/benoitkugler/webrender/logger"
 	mt "github.com/benoitkugler/webrender/matrix"
 	"github.com/benoitkugler/webrender/text"
-	draw "github.com/benoitkugler/webrender/text/draw"
 	"github.com/benoitkugler/webrender/text/hyphen"
 
 	"github.com/benoitkugler/webrender/backend"
@@ -236,9 +235,7 @@ func newPage(pageBox *bo.PageBox) Page {
 // scale is the Zoom scale in user units per CSS pixel.
 // clip : whether to clip/cut content outside the page. If false, content can overflow.
 // (leftX=0, topY=0, scale=1, clip=false)
-//
-// cache is the cache of used fonts, shared through the [Document] lifetime.
-func (p Page) paint(dst backend.Page, fc text.FontConfiguration, cache *draw.FontCache, leftX, topY, scale fl, clip bool) {
+func (p Page) paint(dst backend.Page, fc *text.FontConfigurationGotext, leftX, topY, scale fl, clip bool) {
 	dst.OnNewStack(func() {
 		// Make (0, 0) the top-left corner and make user units CSS pixels
 		dst.State().Transform(mt.New(scale, 0, 0, scale, leftX, topY))
@@ -250,7 +247,6 @@ func (p Page) paint(dst backend.Page, fc text.FontConfiguration, cache *draw.Fon
 		ctx := drawContext{
 			dst:               dst,
 			fonts:             fc,
-			fontCache:         cache,
 			hyphenCache:       make(map[text.HyphenDictKey]hyphen.Hyphener),
 			strutLayoutsCache: make(map[text.StrutLayoutKey][2]pr.Float),
 		}
@@ -269,10 +265,7 @@ type Document struct {
 	// as stylesheets and images.
 	urlFetcher utils.UrlFetcher
 
-	fontconfig text.FontConfiguration
-
-	// Cache of used fonts, shared through the [Document] lifetime.
-	fontCache *draw.FontCache
+	fontconfig *text.FontConfigurationGotext
 
 	// A `DocumentMetadata` object.
 	// Contains information that does not belong to a specific page
@@ -285,13 +278,13 @@ type Document struct {
 //
 // fontConfig is mandatory
 // presentationalHints should default to `false`
-func Render(html *tree.HTML, stylesheets []tree.CSS, presentationalHints bool, fontConfig text.FontConfiguration) Document {
+func Render(html *tree.HTML, stylesheets []tree.CSS, presentationalHints bool, fontConfig *text.FontConfigurationGotext) Document {
 	pageBoxes := layout.Layout(html, stylesheets, presentationalHints, fontConfig)
 	pages := make([]Page, len(pageBoxes))
 	for i, pageBox := range pageBoxes {
 		pages[i] = newPage(pageBox)
 	}
-	return Document{Pages: pages, Metadata: html.GetMetadata(), urlFetcher: html.UrlFetcher, fontconfig: fontConfig, fontCache: draw.NewCache()}
+	return Document{Pages: pages, Metadata: html.GetMetadata(), urlFetcher: html.UrlFetcher, fontconfig: fontConfig}
 }
 
 // Take a subset of the pages.
@@ -505,7 +498,7 @@ func (d *Document) Write(target backend.Document, zoom pr.Fl, attachments []back
 
 		outputPage := target.AddPage(left/scale, top/scale, (right-left)/scale, (bottom-top)/scale)
 		outputPage.State().Transform(mt.New(1, 0, 0, -1, 0, page.Height*scale))
-		page.paint(outputPage, d.fontconfig, d.fontCache, 0, 0, scale, false)
+		page.paint(outputPage, d.fontconfig, 0, 0, scale, false)
 
 		// Draw from the top-left corner
 		matrix := mt.New(scale, 0, 0, -scale, 0, page.Height*scale)

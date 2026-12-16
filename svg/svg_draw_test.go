@@ -7,6 +7,7 @@ import (
 	"github.com/benoitkugler/webrender/backend"
 	"github.com/benoitkugler/webrender/css/parser"
 	"github.com/benoitkugler/webrender/matrix"
+	"github.com/benoitkugler/webrender/text"
 )
 
 var outputLog = log.New(io.Discard, "svg_test: ", 0)
@@ -96,7 +97,7 @@ func (outputPage) DrawText(text []backend.TextDrawing) {
 	outputLog.Println("DrawText", text)
 }
 
-func (outputPage) AddFont(backend.Font, []byte) *backend.FontChars {
+func (outputPage) AddFont(*text.Font, []byte) *backend.FontChars {
 	outputLog.Println("AddFont")
 	return &backend.FontChars{Cmap: make(map[backend.GID][]rune), Extents: make(map[backend.GID]backend.GlyphExtents)}
 }

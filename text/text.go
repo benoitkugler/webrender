@@ -12,37 +12,16 @@ import (
 )
 
 type TextLayoutContext interface {
-	Fonts() FontConfiguration
+	Fonts() *FontConfigurationGotext
 	HyphenCache() map[HyphenDictKey]hyphen.Hyphener
 	StrutLayoutsCache() map[StrutLayoutKey][2]pr.Float
-}
-
-// EngineLayout stores the text engine dependant version of the laid out
-// text.
-//
-// Is is only meant to be consumed by the text/draw package.
-type EngineLayout interface {
-	// Text returns a readonly slice of the text in the layout
-	Text() []rune
-
-	// Metrics may return zero when [TextDecorationLine] is empty
-	Metrics() LineMetrics
-
-	// Justification returns the current justification
-	Justification() pr.Float
-	// SetJustification add an additional spacing between words
-	// to justify text. Depending on the implementation, it
-	// may be ignored until [ApplyJustification] is called.
-	SetJustification(spacing pr.Float)
-
-	ApplyJustification()
 }
 
 // FirstLine exposes the result of laying out
 // one line of text
 type FirstLine struct {
 	// Output layout containing (at least) the first line
-	Layout EngineLayout
+	Layout *TextLayoutGotext
 
 	// Length in runes of the first line
 	Length int
@@ -180,7 +159,7 @@ func StrutLayout(style_ pr.StyleAccessor, context TextLayoutContext) (lineHeight
 // It should be used with a valid text context to get accurate result.
 // Otherwise, if context is `nil`, it returns 1 as a default value.
 // It does not query WordSpacing or LetterSpacing from the style.
-func CharacterRatio(style_ pr.ElementStyle, cache pr.TextRatioCache, isCh bool, fonts FontConfiguration) pr.Float {
+func CharacterRatio(style_ pr.ElementStyle, cache pr.TextRatioCache, isCh bool, fonts *FontConfigurationGotext) pr.Float {
 	if fonts == nil {
 		return 1
 	}

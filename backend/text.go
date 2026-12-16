@@ -30,7 +30,7 @@ func (td TextDrawing) Matrix() matrix.Transform {
 
 // TextRun is a serie of glyphs with constant font.
 type TextRun struct {
-	Font   Font
+	Font   *text.Font
 	Glyphs []TextGlyph
 }
 
@@ -81,22 +81,3 @@ func (f *FontChars) IsFixedPitch() bool {
 	return true
 }
 
-type FontDescription struct {
-	Family string
-	Style  text.FontStyle
-	Weight int
-
-	Ascent  Fl
-	Descent Fl
-
-	IsOpentype bool
-	// IsOpentype is true for an OpenType file containing a PostScript Type 2 font
-	IsOpentypeOpentype bool
-}
-
-// Font are implemented by valid
-// map keys
-type Font interface {
-	Origin() text.FontOrigin
-	Description() FontDescription
-}
